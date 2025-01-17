@@ -29,4 +29,27 @@ Pour ArrayPieceSquadro
     
     
     
- PARTIE DARYL : 
+ PARTIE DARYL :
+ Plateau Squadro
+
+ -Visibilité des constantes non précisées; elle devrait être public
+ 	-RAS, quand la visibilité n'est pas précisée elle est public par défaut
+
+ -Types des variables d'instances non précisées de même que le retour des fonctions:
+ 	-évidemment j'ai oublié de le préciser dans mon prompt
+
+ -Getters des lignes et colonnes jouables non faits
+ 	-chatgpt est nul? probablement prompt pas correctement fait
+ -méthodes toJson, fromJson et __toString() non implémentés
+ 	-chatgpt est nul? probablement prompt pas corr.... sérieux?
+
+ Action Squadro
+
+ -méthode reculePiece semble incorrecte
+ 	-la remise à zéro est censée mettre les pièces se dirigeant vers l'est à l'est, vers l'ouest à
+ 	l'ouest, ainsi de suite ... ce qui n'est pas fait: toutes les pièces est-ouest sont remises à l'ouest et ttes les pièces nord-sud sont remises au nord
+
+ 	-méthode à tester une fois les tests implémentés
+ -méthode gererSautsAdversaires venu de nul part
+ 	-méthode jouePiece à réécrire puisqu'elle est censée utiliser reculePiece
+ 		pour déplacer les pièces adversaires conformément aux règles du jeu
