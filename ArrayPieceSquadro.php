@@ -58,7 +58,7 @@ class ArrayPieceSquadro implements ArrayAccess, Countable {
                 $this->pieces[$offset] = $value;
             }
         } else {
-            throw new InvalidArgumentException("Value must be an instance of PieceSquadro");
+            throw new InvalidArgumentException("Value doit être une instance de PieceSquadro");
         }
     }
 

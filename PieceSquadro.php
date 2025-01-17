@@ -13,8 +13,8 @@ class PieceSquadro {
     const OUEST = 3;
 
     // Attributs privés
-    private int $couleur;
-    private int $direction;
+    protected int $couleur;
+    protected int $direction;
 
     // Constructeur privé
     private function __construct(int $couleur, int $direction) {
