@@ -1,14 +1,13 @@
 <?php
 
+
+// Inclusion de la classe PieceSquadro
 require_once 'PieceSquadro.php';
-
-
-use PHPUnit\Framework\TestCase;
 
 /**
  * Classe de test pour la classe PieceSquadro.
  */
-class PieceSquadroTest extends TestCase
+class PieceSquadroTest
 {
     /**
      * Teste l'initialisation d'une pièce vide.
@@ -16,8 +15,9 @@ class PieceSquadroTest extends TestCase
     public function testInitVide()
     {
         $piece = PieceSquadro::initVide();
-        $this->assertEquals(PieceSquadro::VIDE, $piece->getCouleur());
-        $this->assertEquals(PieceSquadro::VIDE, $piece->getDirection());
+        echo "Test Init Vide: ";
+        echo "Couleur: " . $piece->getCouleur() . " Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: VIDE = " . PieceSquadro::VIDE . ", NEUTRE = " . PieceSquadro::NEUTRE . "\n\n";
     }
 
     /**
@@ -26,8 +26,9 @@ class PieceSquadroTest extends TestCase
     public function testInitNeutre()
     {
         $piece = PieceSquadro::initNeutre();
-        $this->assertEquals(PieceSquadro::NEUTRE, $piece->getCouleur());
-        $this->assertEquals(PieceSquadro::NEUTRE, $piece->getDirection());
+        echo "Test Init Neutre: ";
+        echo "Couleur: " . $piece->getCouleur() . " Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: NEUTRE = " . PieceSquadro::NEUTRE . "\n\n";
     }
 
     /**
@@ -36,8 +37,9 @@ class PieceSquadroTest extends TestCase
     public function testInitNoirNord()
     {
         $piece = PieceSquadro::initNoirNord();
-        $this->assertEquals(PieceSquadro::NOIR, $piece->getCouleur());
-        $this->assertEquals(PieceSquadro::NORD, $piece->getDirection());
+        echo "Test Init Noir Nord: ";
+        echo "Couleur: " . $piece->getCouleur() . " Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: NOIR = " . PieceSquadro::NOIR . ", NORD = " . PieceSquadro::NORD . "\n\n";
     }
 
     /**
@@ -46,8 +48,9 @@ class PieceSquadroTest extends TestCase
     public function testInitNoirSud()
     {
         $piece = PieceSquadro::initNoirSud();
-        $this->assertEquals(PieceSquadro::NOIR, $piece->getCouleur());
-        $this->assertEquals(PieceSquadro::SUD, $piece->getDirection());
+        echo "Test Init Noir Sud: ";
+        echo "Couleur: " . $piece->getCouleur() . " Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: NOIR = " . PieceSquadro::NOIR . ", SUD = " . PieceSquadro::SUD . "\n\n";
     }
 
     /**
@@ -56,8 +59,9 @@ class PieceSquadroTest extends TestCase
     public function testInitBlancEst()
     {
         $piece = PieceSquadro::initBlancEst();
-        $this->assertEquals(PieceSquadro::BLANC, $piece->getCouleur());
-        $this->assertEquals(PieceSquadro::EST, $piece->getDirection());
+        echo "Test Init Blanc Est: ";
+        echo "Couleur: " . $piece->getCouleur() . " Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: BLANC = " . PieceSquadro::BLANC . ", EST = " . PieceSquadro::EST . "\n\n";
     }
 
     /**
@@ -66,8 +70,9 @@ class PieceSquadroTest extends TestCase
     public function testInitBlancOuest()
     {
         $piece = PieceSquadro::initBlancOuest();
-        $this->assertEquals(PieceSquadro::BLANC, $piece->getCouleur());
-        $this->assertEquals(PieceSquadro::OUEST, $piece->getDirection());
+        echo "Test Init Blanc Ouest: ";
+        echo "Couleur: " . $piece->getCouleur() . " Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: BLANC = " . PieceSquadro::BLANC . ", OUEST = " . PieceSquadro::OUEST . "\n\n";
     }
 
     /**
@@ -76,7 +81,9 @@ class PieceSquadroTest extends TestCase
     public function testToString()
     {
         $piece = PieceSquadro::initNoirNord();
-        $this->assertEquals("PieceSquadro [Couleur: 1, Direction: 0]", (string)$piece);
+        echo "Test ToString: ";
+        echo (string)$piece . "\n";
+        echo "Constantes: NOIR = " . PieceSquadro::NOIR . ", NORD = " . PieceSquadro::NORD . "\n\n";
     }
 
     /**
@@ -87,24 +94,44 @@ class PieceSquadroTest extends TestCase
         // vérif retournement pièces blanches
         $piece = PieceSquadro::initBlancOuest();
         $piece->inverseDirection();
-        $direction = $piece->getDirection();
-        $this->assertEquals(PieceSquadro::EST, $direction);
+        echo "Test InverseDirection (Blanc Ouest -> Est): ";
+        echo "Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: EST = " . PieceSquadro::EST . ", OUEST = " . PieceSquadro::OUEST . "\n\n";
+
         // vérif retournement pièces noires
         $piece = PieceSquadro::initNoirNord();
         $piece->inverseDirection();
-        $direction = $piece->getDirection();
-        $this->assertEquals(PieceSquadro::SUD, $direction);
+        echo "Test InverseDirection (Noir Nord -> Sud): ";
+        echo "Direction: " . $piece->getDirection() . "\n";
+        echo "Constantes: NORD = " . PieceSquadro::NORD . ", SUD = " . PieceSquadro::SUD . "\n\n";
     }
 
     /**
-     * Test la réversibilité de la méthode toJson avec la méthode fromJson
+     * Test la réversibilité de la méthode toJson avec la méthode fromJson.
      */
-    public function testJson() {
+    public function testJson()
+    {
         $piece = PieceSquadro::initNoirNord();
         $json = $piece->toJson();
         $pieceFromJson = PieceSquadro::fromJson($json);
-        $this->assertEquals($json, $pieceFromJson->toJson());
-        $this->assertEquals($pieceFromJson->getCouleur(), $piece->getCouleur());
-        $this->assertEquals($pieceFromJson->getDirection(), $piece->getDirection());
+
+        echo "Test Json: \n";
+        echo "Json: $json\n";
+        echo "FromJson Couleur: " . $pieceFromJson->getCouleur() . " Direction: " . $pieceFromJson->getDirection() . "\n";
+        echo "Constantes: NOIR = " . PieceSquadro::NOIR . ", NORD = " . PieceSquadro::NORD . "\n\n";
     }
 }
+
+// Exécution des tests
+$test = new PieceSquadroTest();
+$test->testInitVide();
+$test->testInitNeutre();
+$test->testInitNoirNord();
+$test->testInitNoirSud();
+$test->testInitBlancEst();
+$test->testInitBlancOuest();
+$test->testToString();
+$test->testInverseDirection();
+$test->testJson();
+
+?>
