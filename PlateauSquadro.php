@@ -1,5 +1,13 @@
 <?php
+require_once 'ActionSquadro.php';
+require_once 'PieceSquadro.php';
+require_once 'ArrayPieceSquadro.php';
 
+/**
+ * Classe PlateauSquadro
+ *
+ * Cette classe représente le plateau de jeu pour Squadro.
+ */
 class PlateauSquadro
 {
     // Constantes pour les vitesses de déplacement
@@ -11,115 +19,159 @@ class PlateauSquadro
     // Variables d'instance
     private array $plateau; // Tableau de 7 ArrayPieceSquadro
     private array $lignesJouables; // Indices des lignes jouables
-    private  array $colonnesJouables; // Indices des colonnes jouables
+    private array $colonnesJouables; // Indices des colonnes jouables
 
+    /**
+     * Constructeur de la classe PlateauSquadro.
+     *
+     * Initialise le plateau de jeu et les lignes/colonnes jouables.
+     */
     public function __construct()
     {
-        // Initialisation du plateau et des lignes/colonnes jouables
+        $this->lignesJouables = [1, 2, 3, 4, 5];
+        $this->colonnesJouables = [1, 2, 3, 4, 5];
         $this->initCasesVides();
         $this->initCasesNeutres();
         $this->initCasesBlanches();
         $this->initCasesNoires();
-        $this->lignesJouables = [1, 2, 3, 4, 5];
-        $this->colonnesJouables = [1, 2, 3, 4, 5];
     }
 
-    private function initCasesVides() :void
+    /**
+     * Initialise les cases du plateau comme vides.
+     */
+    private function initCasesVides(): void
     {
-        // Initialisation des cases du plateau comme vides
-        $this->plateau = array_fill(0, 7, new ArrayPieceSquadro());
+        $this->plateau = [];
         for ($i = 0; $i < 7; $i++) {
+            $this->plateau[$i] = new ArrayPieceSquadro();
             for ($j = 0; $j < 7; $j++) {
-                $this->plateau[$i]->add(PieceSquadro::initVide());
+                $this->plateau[$i][$j] = PieceSquadro::initVide();
             }
         }
     }
 
-    private function initCasesNeutres() :void
+    /**
+     * Initialise les cases neutres sur le plateau.
+     */
+    private function initCasesNeutres(): void
     {
-        // Initialisation des cases neutres sur le plateau
-        foreach ([0, 6] as $i) {
-            foreach ([0, 6] as $j) {
-                $this->plateau[$i]->remove($j);
-                $this->plateau[$i]->add(PieceSquadro::initNeutre(), $j);
-            }
-        }
+        $this->plateau[0][0] = PieceSquadro::initNeutre();
+        $this->plateau[0][6] = PieceSquadro::initNeutre();
+        $this->plateau[6][0] = PieceSquadro::initNeutre();
+        $this->plateau[6][6] = PieceSquadro::initNeutre();
     }
 
-    private function initCasesBlanches() : void
+    /**
+     * Place les pièces blanches sur le côté ouest.
+     */
+    private function initCasesBlanches(): void
     {
-        // Placement des pièces blanches sur le côté ouest
         foreach ($this->lignesJouables as $i) {
-            $this->plateau[$i]->remove(0);
-            $this->plateau[$i]->add(PieceSquadro::initBlancOuest(), 0);
+            $this->plateau[$i][0] = PieceSquadro::initBlancEst();
         }
     }
 
-    private function initCasesNoires() : void
+    /**
+     * Place les pièces noires sur le côté sud.
+     */
+    private function initCasesNoires(): void
     {
-        // Placement des pièces noires sur le côté sud
         foreach ($this->colonnesJouables as $j) {
-            $this->plateau[6]->remove($j);
-            $this->plateau[6]->add(PieceSquadro::initNoirSud(), $j);
+            $this->plateau[6][$j] = PieceSquadro::initNoirNord();
         }
     }
 
-    public function getPlateau() : array
+    /**
+     * Retourne le plateau de jeu.
+     *
+     * @return array Le plateau de jeu.
+     */
+    public function getPlateau(): array
     {
-        // Retourne le plateau
         return $this->plateau;
     }
 
+    /**
+     * Retourne la pièce aux coordonnées données.
+     *
+     * @param int $x La coordonnée x.
+     * @param int $y La coordonnée y.
+     * @return PieceSquadro La pièce aux coordonnées données.
+     */
     public function getPiece(int $x, int $y): PieceSquadro
     {
-        // Retourne la pièce aux coordonnées ($x, $y)
         return $this->plateau[$x][$y];
     }
 
+    /**
+     * Place une pièce aux coordonnées données.
+     *
+     * @param PieceSquadro $piece La pièce à placer.
+     * @param int $x La coordonnée x.
+     * @param int $y La coordonnée y.
+     */
     public function setPiece(PieceSquadro $piece, int $x, int $y): void
     {
-        // Place une pièce aux coordonnées ($x, $y)
-        $this->plateau[$x]->remove($y);
-        $this->plateau[$x]->add($piece, $y);
+        $this->plateau[$x][$y] = $piece;
     }
 
+    /**
+     * Retourne les lignes jouables.
+     *
+     * @return array Les lignes jouables.
+     */
     public function getLignesJouables(): array
     {
-        // Retourne les lignes jouables
         return $this->lignesJouables;
     }
 
+    /**
+     * Retourne les colonnes jouables.
+     *
+     * @return array Les colonnes jouables.
+     */
     public function getColonnesJouables(): array
     {
-        // Retourne les colonnes jouables
         return $this->colonnesJouables;
     }
 
-    public function retireLigneJouable(int $index) : void
+    /**
+     * Supprime un index de ligne des lignes jouables.
+     *
+     * @param int $index L'index de la ligne à supprimer.
+     */
+    public function retireLigneJouable(int $index): void
     {
-        // Supprime un index de ligne des lignes jouables
         $this->lignesJouables = array_values(array_diff($this->lignesJouables, [$index]));
     }
 
-    public function retireColonneJouable(int $index) : void
+    /**
+     * Supprime un index de colonne des colonnes jouables.
+     *
+     * @param int $index L'index de la colonne à supprimer.
+     */
+    public function retireColonneJouable(int $index): void
     {
-        // Supprime un index de colonne des colonnes jouables
         $this->colonnesJouables = array_values(array_diff($this->colonnesJouables, [$index]));
     }
 
-    public function getCoordDestination(int $x, int $y) : array
+    /**
+     * Calcule les coordonnées de destination pour une pièce.
+     *
+     * @param int $x La coordonnée x.
+     * @param int $y La coordonnée y.
+     * @return array Les coordonnées de destination.
+     */
+    public function getCoordDestination(int $x, int $y): array
     {
-        // Calcule les coordonnées de destination pour une pièce
         $piece = $this->getPiece($x, $y);
         $direction = $piece->getDirection();
 
         if ($piece->getCouleur() === PieceSquadro::BLANC) {
-            // Détermine la vitesse en fonction de la direction pour les pièces blanches
             $vitesse = $direction === PieceSquadro::EST ? self::BLANC_V_ALLER[$x] : self::BLANC_V_RETOUR[$x];
             $newY = $direction === PieceSquadro::EST ? $y + $vitesse : $y - $vitesse;
             return [$x, max(0, min(6, $newY))];
         } elseif ($piece->getCouleur() === PieceSquadro::NOIR) {
-            // Détermine la vitesse en fonction de la direction pour les pièces noires
             $vitesse = $direction === PieceSquadro::NORD ? self::NOIR_V_ALLER[$y] : self::NOIR_V_RETOUR[$y];
             $newX = $direction === PieceSquadro::NORD ? $x - $vitesse : $x + $vitesse;
             return [max(0, min(6, $newX)), $y];
@@ -128,22 +180,37 @@ class PlateauSquadro
         return [$x, $y]; // Par défaut : pas de déplacement
     }
 
+    /**
+     * Retourne la pièce aux coordonnées de destination.
+     *
+     * @param int $x La coordonnée x.
+     * @param int $y La coordonnée y.
+     * @return PieceSquadro La pièce aux coordonnées de destination.
+     */
     public function getDestination(int $x, int $y): PieceSquadro
     {
-        // Retourne la pièce aux coordonnées de destination
         [$newX, $newY] = $this->getCoordDestination($x, $y);
         return $this->getPiece($newX, $newY);
     }
 
+    /**
+     * Sérialise le plateau en JSON.
+     *
+     * @return string La représentation JSON du plateau.
+     */
     public function toJson(): string
     {
-        // Sérialise le plateau en JSON
         return json_encode($this->plateau);
     }
 
+    /**
+     * Désérialise un JSON en une instance de PlateauSquadro.
+     *
+     * @param string $json Le JSON à désérialiser.
+     * @return PlateauSquadro L'instance désérialisée de PlateauSquadro.
+     */
     public static function fromJson(string $json): PlateauSquadro
     {
-        // Désérialise un JSON en une instance de PlateauSquadro
         $data = json_decode($json, true);
         $plateau = new self();
         foreach ($data as $i => $row) {

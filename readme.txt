@@ -82,4 +82,14 @@
     - Les paramètres des fonctions et leurs retours sont typés.
     - Je crois que je corrigerai reculePièce et jouePièce à la main.
 
-
+## Écriture de tests
+- **erreurs précédemment manquées** :
+    - Les `require` appropriés non faits.
+    - Les fonctions `init` du constructeur de Plateau utilise des variables non encore instanciées.
+    - Les fonctions `init` pour les pièces jouables ne sont pas correctement implémentés : correction à la main.
+    - __toString() de Plateau non implémenté.
+- **corrections** :
+    - La classe ArrayPiece permet d'utiliser la variable plateau de Plateau comme un tableau 2D : simplification de l'accès à plateau dans certaines méthodes
+    - reculePièce et jouePièce ont été corrigées.
+    - Les tests ont été écrits et fonctionnent correctement.
+    - Génération de la documentation PHPDoc pour les classes Plateau et Action.
