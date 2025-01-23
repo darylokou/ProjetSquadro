@@ -8,15 +8,35 @@
 - Après des tests, nous avons constaté que :
     - `const` est effectivement `static` par défaut.
     - Si aucun modificateur d'accès n'est précisé pour une variable ou une méthode, celles-ci sont considérées comme `public` par défaut. Il n'y a donc rien à signaler ici.
-
+  
 - Dans le diagramme UML, les attributs `couleur` et `direction` sont indiqués comme étant `protected`. Cependant, dans la première version du code générée et déposée par l'IA, ces attributs ont été déclarés en `private`. On a donc corrigé cette erreur.
 
 > **Après test de la classe :** tout fonctionne correctement, pas de nouvelle erreur.
+
+---
 
 ### Pour ArrayPieceSquadro
 
 - J'avais demandé de ne coder que les méthodes définies dans le schéma UML. L'IA a cependant ajouté les méthodes des deux interfaces qu'elle a redéfinies. Cela peut être vu comme une initiative positive, mais ce n'était pas explicitement demandé.
 - Les messages d'erreur des exceptions générées sont en anglais, alors que le projet est spécifiquement en français. Nous avons donc corrigé ceci en mettant les commentaires en français.
+
+---
+
+## Pour les tests
+
+- En demandant simplement à ChatGPT de tester la classe `PieceSquadro`, il a utilisé par défaut **PHPUnit**. Il s'agit d'une erreur provenant de mon prompt, car je n'avais pas précisé de tester simplement sans PHPUnit.
+    - J'ai corrigé cela en modifiant le prompt et en ajoutant une nouvelle classe de test sur la forge, sans utiliser PHPUnit.
+
+- Lorsqu'il m'a redonné une version sans PHPUnit, il a effectivement testé l'ensemble des fonctionnalités, en les organisant dans des méthodes séparées.  
+    - Ces tests ont montré la robustesse de la classe `PieceSquadro`.  
+    - Même constat pour les tests de la classe `ArrayPieceSquadro`.
+
+---
+
+## Pour la PHPDoc
+
+- L'IA n'a pas ajouté de PHPDoc par défaut.  
+    - J'ai donc dû les ajouter manuellement, un par un, aux classes que j'avais déjà écrites.
 
 ---
 
