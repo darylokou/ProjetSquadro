@@ -5,7 +5,8 @@ require_once 'PieceSquadro.php';
 
 class PlateauSquadroTest {
 
-    public static function testInitialisationPlateau() {
+    public static function testInitialisationPlateau(): bool
+    {
         $plateau = new PlateauSquadro();
         $success = true;
 
@@ -41,7 +42,8 @@ class PlateauSquadroTest {
         return $success;
     }
 
-    public static function testCoordDestination() {
+    public static function testCoordDestination(): bool
+    {
         $plateau = new PlateauSquadro();
         $success = true;
 
@@ -63,7 +65,8 @@ class PlateauSquadroTest {
         return $success;
     }
 
-    public static function testSerialization() {
+    public static function testSerialization(): bool
+    {
         $plateau = new PlateauSquadro();
         $json = $plateau->toJson();
         $plateauDeserialized = PlateauSquadro::fromJson($json);
@@ -88,7 +91,8 @@ class PlateauSquadroTest {
         return $success;
     }
 
-    public static function testToString() {
+    public static function testToString(): bool
+    {
         $plateau = new PlateauSquadro();
         $expectedOutput = "";
         for ($i = 0; $i < 7; $i++) {
