@@ -124,13 +124,46 @@ class PieceSquadro {
 
     // Méthode de conversion en chaîne de caractères
 
+    
+
     /**
      * Retourne une représentation textuelle de la pièce.
      * 
-     * @return string La chaîne décrivant la pièce (couleur et direction).
+     * Cette méthode génère une chaîne qui indique la couleur de la pièce
+     * et une flèche représentant sa direction. Les flèches utilisées sont les suivantes :
+     * - `>` pour l'Est,
+     * - `<` pour l'Ouest,
+     * - `^` pour le Nord,
+     * - `v` pour le Sud.
+     * 
+     * Par exemple :
+     * - "Couleur: 0, Direction: >" pour une pièce blanche allant vers la droite.
+     * - "Couleur: 1, Direction: v" pour une pièce noire allant vers le bas.
+     * - "Couleur: -1, Direction: ^" pour une pièce vide.
+     * 
+     * @return string La chaîne représentant la pièce avec sa couleur et sa direction sous forme de flèche.
      */
-    public function __toString(): string {
-        return "Couleur: {$this->couleur}, Direction: {$this->direction}";
+
+     public function __toString(): string {
+        // Définir les flèches selon la direction
+        $directionSymbol = '';
+        switch ($this->direction) {
+            case self::NORD:
+                $directionSymbol = '^'; // Flèche vers le haut pour le Nord
+                break;
+            case self::EST:
+                $directionSymbol = '>'; // Flèche vers la droite pour l'Est
+                break;
+            case self::SUD:
+                $directionSymbol = 'v'; // Flèche vers le bas pour le Sud
+                break;
+            case self::OUEST:
+                $directionSymbol = '<'; // Flèche vers la gauche pour l'Ouest
+                break;
+        }
+
+        // Retourner la représentation sous forme de flèche + couleur
+        return "Couleur: {$this->couleur}, Direction: {$directionSymbol}";
     }
 
     // Méthodes statiques pour initialiser les pièces
