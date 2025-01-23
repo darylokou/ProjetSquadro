@@ -11,6 +11,13 @@
   
 - Dans le diagramme UML, les attributs `couleur` et `direction` sont indiqués comme étant `protected`. Cependant, dans la première version du code générée et déposée par l'IA, ces attributs ont été déclarés en `private`. On a donc corrigé cette erreur.
 
+- Une nouvelle version de la méthode `toString` a été ajoutée pour représenter la direction d'une pièce par une flèche, afin de faciliter l'affichage des pièces.  
+  Un prompt demandant cette fonctionnalité a été donné à l'IA, et elle a su discerner les 4 cas suivants :  
+    - `>` pour l'Est  
+    - `<` pour l'Ouest  
+    - `^` pour le Nord  
+    - `v` pour le Sud  
+
 > **Après test de la classe :** tout fonctionne correctement, pas de nouvelle erreur.
 
 ---
@@ -37,6 +44,7 @@
 
 - L'IA n'a pas ajouté de PHPDoc par défaut.  
     - J'ai donc dû les ajouter manuellement, un par un, aux classes que j'avais déjà écrites.
+
 
 ---
 
