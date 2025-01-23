@@ -220,4 +220,16 @@ class PlateauSquadro
         }
         return $plateau;
     }
+
+    public function __toString(): string
+    {
+        $output = "";
+        for ($i = 0; $i < 7; $i++) {
+            for ($j = 0; $j < 7; $j++) {
+                $output .= $this->plateau[$i][$j]->__toString() . " ";
+            }
+            $output .= "\n";
+        }
+        return $output;
+    }
 }

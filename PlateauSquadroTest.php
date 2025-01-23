@@ -87,10 +87,34 @@ class PlateauSquadroTest {
         echo $success ? "Sérialisation et désérialisation vérifiées avec succès.\n" : "Échec de la vérification de la sérialisation et désérialisation.\n";
         return $success;
     }
+
+    public static function testToString() {
+        $plateau = new PlateauSquadro();
+        $expectedOutput = "";
+        for ($i = 0; $i < 7; $i++) {
+            for ($j = 0; $j < 7; $j++) {
+                $expectedOutput .= $plateau->getPiece($i, $j)->__toString() . " ";
+            }
+            $expectedOutput .= "\n";
+        }
+
+        echo "\nVérification de la méthode __toString()...\n";
+        $actualOutput = $plateau->__toString();
+        if ($actualOutput !== $expectedOutput) {
+            echo "Erreur : la sortie de __toString() ne correspond pas à la sortie attendue.\n";
+            echo "Sortie attendue :\n$expectedOutput\n";
+            echo "Sortie actuelle :\n$actualOutput\n";
+            return false;
+        }
+        echo $actualOutput;
+        echo "Méthode __toString() vérifiée avec succès.\n";
+        return true;
+    }
 }
 
 PlateauSquadroTest::testInitialisationPlateau();
 PlateauSquadroTest::testCoordDestination();
 PlateauSquadroTest::testSerialization();
+PlateauSquadroTest::testToString();
 
 ?>
