@@ -1,16 +1,24 @@
 <?php
 
-
 // Inclusion de la classe PieceSquadro
 require_once 'PieceSquadro.php';
 
 /**
  * Classe de test pour la classe PieceSquadro.
+ * 
+ * Cette classe contient différentes méthodes pour tester les fonctionnalités 
+ * de la classe PieceSquadro, y compris l'initialisation des pièces, la conversion 
+ * JSON, et les inversions de direction.
  */
 class PieceSquadroTest
 {
     /**
      * Teste l'initialisation d'une pièce vide.
+     * 
+     * Vérifie que la méthode initVide initialise une pièce correctement avec
+     * les valeurs par défaut.
+     * 
+     * @return void
      */
     public function testInitVide()
     {
@@ -22,6 +30,10 @@ class PieceSquadroTest
 
     /**
      * Teste l'initialisation d'une pièce neutre.
+     * 
+     * Vérifie que la méthode initNeutre retourne une pièce avec une couleur neutre.
+     * 
+     * @return void
      */
     public function testInitNeutre()
     {
@@ -33,6 +45,10 @@ class PieceSquadroTest
 
     /**
      * Teste l'initialisation d'une pièce noire orientée au nord.
+     * 
+     * Vérifie que la méthode initNoirNord retourne une pièce noire correctement orientée.
+     * 
+     * @return void
      */
     public function testInitNoirNord()
     {
@@ -44,6 +60,8 @@ class PieceSquadroTest
 
     /**
      * Teste l'initialisation d'une pièce noire orientée au sud.
+     * 
+     * @return void
      */
     public function testInitNoirSud()
     {
@@ -55,6 +73,8 @@ class PieceSquadroTest
 
     /**
      * Teste l'initialisation d'une pièce blanche orientée à l'est.
+     * 
+     * @return void
      */
     public function testInitBlancEst()
     {
@@ -66,6 +86,8 @@ class PieceSquadroTest
 
     /**
      * Teste l'initialisation d'une pièce blanche orientée à l'ouest.
+     * 
+     * @return void
      */
     public function testInitBlancOuest()
     {
@@ -77,6 +99,11 @@ class PieceSquadroTest
 
     /**
      * Teste la méthode __toString().
+     * 
+     * Vérifie que la méthode __toString retourne une chaîne de caractères 
+     * représentant correctement une pièce.
+     * 
+     * @return void
      */
     public function testToString()
     {
@@ -88,17 +115,22 @@ class PieceSquadroTest
 
     /**
      * Teste la méthode inverseDirection().
+     * 
+     * Vérifie que les directions des pièces peuvent être inversées 
+     * correctement (par exemple : Nord -> Sud ou Ouest -> Est).
+     * 
+     * @return void
      */
     public function testInverseDirection()
     {
-        // vérif retournement pièces blanches
+        // Vérif retournement pièces blanches
         $piece = PieceSquadro::initBlancOuest();
         $piece->inverseDirection();
         echo "Test InverseDirection (Blanc Ouest -> Est): ";
         echo "Direction: " . $piece->getDirection() . "\n";
         echo "Constantes: EST = " . PieceSquadro::EST . ", OUEST = " . PieceSquadro::OUEST . "\n\n";
 
-        // vérif retournement pièces noires
+        // Vérif retournement pièces noires
         $piece = PieceSquadro::initNoirNord();
         $piece->inverseDirection();
         echo "Test InverseDirection (Noir Nord -> Sud): ";
@@ -107,7 +139,12 @@ class PieceSquadroTest
     }
 
     /**
-     * Test la réversibilité de la méthode toJson avec la méthode fromJson.
+     * Teste la réversibilité de la méthode toJson avec la méthode fromJson.
+     * 
+     * Vérifie que les données JSON produites par toJson peuvent être correctement
+     * converties en un objet avec fromJson.
+     * 
+     * @return void
      */
     public function testJson()
     {
