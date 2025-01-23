@@ -22,7 +22,7 @@
 
 # PARTIE DARYL :
 
-## Plateau Squadro
+## Plateau Squadro (prompt 1)
 
 - **Visibilité des constantes non précisées :** elle devrait être `public`.
     - RAS, quand la visibilité n'est pas précisée, elle est `public` par défaut.
@@ -36,7 +36,7 @@
 - **Méthodes `toJson`, `fromJson` et `__toString()` non implémentées :**
     - ChatGPT est nul ? Probablement prompt pas correct... Sérieusement ?
 
-## Action Squadro
+## Action Squadro (prompt 1)
 
 - **Méthode `reculePiece` semble incorrecte :**
     - La remise à zéro est censée mettre les pièces se dirigeant vers l'est à l'est, vers l'ouest à l'ouest, ainsi de suite... ce qui n'est pas fait : toutes les pièces est-ouest sont remises à l'ouest et toutes les pièces nord-sud sont remises au nord.
@@ -46,4 +46,12 @@
 - **Méthode `gererSautsAdversaires` venue de nulle part.**
 
 - **Méthode `jouePiece` à réécrire** puisqu'elle est censée utiliser `reculePiece` pour déplacer les pièces adversaires conformément aux règles du jeu.
+
+## Prompt 2
+- **Prompt** : j'ai demandé à ChatGPT de corriger les codes de Plateau et Action en s'assurant que les diagrammes UML et les instructions soient respectées
+- **résultat :**
+    - Les fonctions non implémentées le sont maintenant.
+    - Les paramètres des fonctions et leurs retours sont typés.
+    - Je crois que je corrigerai reculePièce et jouePièce à la main.
+
 
