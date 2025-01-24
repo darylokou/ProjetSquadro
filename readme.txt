@@ -93,3 +93,18 @@
     - reculePièce et jouePièce ont été corrigées.
     - Les tests ont été écrits et fonctionnent correctement.
     - Génération de la documentation PHPDoc pour les classes Plateau et Action.
+
+
+----------------------------------------------------------------------------------------------------------------------------
+# PARTIE MATHEO :
+
+
+
+
+
+
+
+# PARTIE DARYL :
+
+## premier prompt étape 2:
+    - Pour l'instant, pas fameux. Nécessite des recalibrations et une meilleure compréhension des tâches à effectuer à mon niveau.
