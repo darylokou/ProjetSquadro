@@ -113,5 +113,8 @@ Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en c
 
 - Pour l'instant, le résultat n'est pas satisfaisant. Des recalibrations sont nécessaires et il est essentiel d'améliorer la compréhension des tâches à effectuer de mon côté.
 
-## deuxième prompt étape 2:
+### deuxième prompt étape 2:
     - Dans la nouvelle classe (TestPieceSquadroUI), l'IA utilise des méthodes non définies dans PieceSquadroUI. Il faut les remplacer par les méthodes appropriées.
+
+### rédaction SquadroUIGenerator:
+    - méthodes entête et pied écrites à la main.
