@@ -12,7 +12,7 @@ class PieceSquadroUI {
      * @return string Code HTML du bouton pour une case vide.
      */
     public static function boutonVide(): string {
-        return '<button class="case-vide" disabled></button>';
+        return '<button class="case-vide" disabled>  </button>';
     }
 
     /**
@@ -21,7 +21,7 @@ class PieceSquadroUI {
      * @return string Code HTML du bouton pour une case neutre.
      */
     public static function boutonNeutre(): string {
-        return '<button class="case-neutre" disabled></button>';
+        return '<button class="case-neutre" disabled>  </button>';
     }
 
     /**

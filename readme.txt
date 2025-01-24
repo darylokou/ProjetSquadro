@@ -108,3 +108,5 @@
 
 ## premier prompt étape 2:
     - Pour l'instant, pas fameux. Nécessite des recalibrations et une meilleure compréhension des tâches à effectuer à mon niveau.
+## deuxième prompt étape 2:
+    - Dans la nouvelle classe (TestPieceSquadroUI), l'IA utilise des méthodes non définies dans PieceSquadroUI. Il faut les remplacer par les méthodes appropriées.
