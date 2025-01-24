@@ -146,24 +146,34 @@ class PieceSquadro {
 
      public function __toString(): string {
         // Définir les flèches selon la direction
-        $directionSymbol = '';
+        $directionSymbol = ' ';
         switch ($this->direction) {
             case self::NORD:
-                $directionSymbol = '^'; // Flèche vers le haut pour le Nord
+                $directionSymbol = 'N'; // Flèche vers le haut pour le Nord
                 break;
             case self::EST:
-                $directionSymbol = '>'; // Flèche vers la droite pour l'Est
+                $directionSymbol = 'E'; // Flèche vers la droite pour l'Est
                 break;
             case self::SUD:
-                $directionSymbol = 'v'; // Flèche vers le bas pour le Sud
+                $directionSymbol = 'S'; // Flèche vers le bas pour le Sud
                 break;
             case self::OUEST:
-                $directionSymbol = '<'; // Flèche vers la gauche pour l'Ouest
+                $directionSymbol = 'O'; // Flèche vers la gauche pour l'Ouest
+                break;
+        }
+
+        $couleurSymbol = ' ';
+        switch ($this->couleur) {
+            case self::BLANC:
+                $couleurSymbol = 'B';
+                break;
+            case self::NOIR:
+                $couleurSymbol = 'N';
                 break;
         }
 
         // Retourner la représentation sous forme de flèche + couleur
-        return "Couleur: {$this->couleur}, Direction: {$directionSymbol}";
+        return $couleurSymbol.$directionSymbol;
     }
 
     // Méthodes statiques pour initialiser les pièces

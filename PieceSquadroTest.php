@@ -109,7 +109,7 @@ class PieceSquadroTest
     {
         $piece = PieceSquadro::initNoirNord();
         echo "Test ToString: ";
-        echo (string)$piece . "\n";
+        echo $piece . "\n";
         echo "Constantes: NOIR = " . PieceSquadro::NOIR . ", NORD = " . PieceSquadro::NORD . "\n\n";
     }
 
