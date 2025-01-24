@@ -96,25 +96,25 @@
 
 
 ----------------------------------------------------------------------------------------------------------------------------
-# README
+# README - Étape 2
 
-## PARTIE MATHEO :
-
-### Deuxième prompt - Étape 2 :
-
-Nous avons trouvé une meilleure proposition générée par GPT.
-Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en conséquence.
-
----
-
-## PARTIE DARYL :
-
-### Premier prompt - Étape 2 :
+## Premier prompt - Étape 2
 
 - Pour l'instant, le résultat n'est pas satisfaisant. Des recalibrations sont nécessaires et il est essentiel d'améliorer la compréhension des tâches à effectuer de mon côté.
 
-### deuxième prompt étape 2:
-    - Dans la nouvelle classe (TestPieceSquadroUI), l'IA utilise des méthodes non définies dans PieceSquadroUI. Il faut les remplacer par les méthodes appropriées.
+---
 
-### rédaction SquadroUIGenerator:
-    - méthodes entête et pied écrites à la main.
+## Deuxième prompt - Étape 2
+
+Nous avons trouvé une meilleure proposition générée par GPT.  
+Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en conséquence.
+
+- Dans la nouvelle classe (`TestPieceSquadroUI`), l'IA utilise des méthodes non définies dans `PieceSquadroUI`. Il faut les remplacer par les méthodes appropriées.
+
+---
+
+## Rédaction de SquadroUIGenerator
+
+- Les méthodes d'entête et de pied ont été écrites manuellement.
+- Les 3 méthodes d'affichage de page ont été générées par l'IA, après lui avoir précisé qu'il est préférable d'utiliser une méthode d'entête et de fin, plutôt que de les écrire en dur dans une autre méthode.
+
