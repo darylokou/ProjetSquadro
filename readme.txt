@@ -96,15 +96,20 @@
 
 
 ----------------------------------------------------------------------------------------------------------------------------
-# PARTIE MATHEO :
+# README
 
+## PARTIE MATHEO :
 
+### Deuxième prompt - Étape 2 :
 
+Nous avons trouvé une meilleure proposition générée par GPT.  
+Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en conséquence.
 
+---
 
+## PARTIE DARYL :
 
+### Premier prompt - Étape 2 :
 
-# PARTIE DARYL :
+- Pour l'instant, le résultat n'est pas satisfaisant. Des recalibrations sont nécessaires et il est essentiel d'améliorer la compréhension des tâches à effectuer de mon côté.
 
-## premier prompt étape 2:
-    - Pour l'instant, pas fameux. Nécessite des recalibrations et une meilleure compréhension des tâches à effectuer à mon niveau.
