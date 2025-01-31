@@ -130,7 +130,7 @@ class SquadroUIGenerator
   <section class="hero is-link">
     <div class="hero-body has-text-centered"> 
         <p class="title is-spaced"> Squadro </p>
-        <p class="subtitle"> $title </p>
+        <p class="subtitle">'. $title .'</p>
     </div>
   </section>
     ';
