@@ -7,8 +7,8 @@ require_once 'SquadroUIGenerator.php'; // Inclusion de la classe d'en-tête et d
 
 // Exemple d'utilisation de la classe SquadroUIGenerator
 $plateau = new PlateauSquadro();
-//$html = SquadroUIGenerator::entete("Plateau de jeu");
-//$html .= SquadroUIGenerator::plateauDeJeu($plateau);
+$html = SquadroUIGenerator::entete("Plateau de jeu");
+$html .= SquadroUIGenerator::plateauDeJeu($plateau);
 $html .= SquadroUIGenerator::pied();
 //$html = SquadroUIGenerator::pageAccueil();
 echo $html;
