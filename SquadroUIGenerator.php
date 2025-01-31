@@ -73,8 +73,8 @@ class SquadroUIGenerator
                     <h2 class="title">Bienvenue dans le jeu Squadro</h2>
                     <p>Choisissez une option :</p>
                     <ul>
-                        <li><a href="startGame.php" class="button is-link">Démarrer une nouvelle partie</a></li>
-                        <li><a href="loadGame.php" class="button is-link">Charger une partie existante</a></li>
+                        <li><a class="button is-link">Démarrer une nouvelle partie</a></li>
+                        <li><a class="button is-link">Charger une partie existante</a></li>
                     </ul>
                   </div>';
 
@@ -118,22 +118,22 @@ class SquadroUIGenerator
      */
     public static function entete(string $title): string
     {
-        $entete = "<!DOCTYPE html>
-<html lang=\"fr\" class='has-background-grey-light'>
+        $entete = '<!DOCTYPE html>
+<html lang="fr" class="has-background-grey-light">
   <head>
-    <meta charset=\"utf-8\">
-    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Squadro</title>
-    <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css\">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
   </head>
   <body >
-  <section class=\"hero is-link\">
-    <div class=\"hero-body has-text-centered\"> 
-        <p class=\"title is-spaced\"> Squadro </p>
-        <p class=\"subtitle\"> $title </p>
+  <section class="hero is-link">
+    <div class="hero-body has-text-centered"> 
+        <p class="title is-spaced"> Squadro </p>
+        <p class="subtitle"> $title </p>
     </div>
   </section>
-    ";
+    ';
         return $entete;
     }
 
