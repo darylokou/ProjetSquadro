@@ -117,4 +117,6 @@ Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en c
 
 - Les méthodes d'entête et de pied ont été écrites manuellement.
 - Les 3 méthodes d'affichage de page ont été générées par l'IA, après lui avoir précisé qu'il est préférable d'utiliser une méthode d'entête et de fin, plutôt que de les écrire en dur dans une autre méthode.
+- j'ai fait des corrections par-ci, par-là et ajouter des méthodes pour dessiner correctement le plateau
+- par contre les méthodes de génération des pages fournies pas l'ia sont à revoir
 
