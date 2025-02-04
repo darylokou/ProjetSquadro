@@ -117,9 +117,40 @@ Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en c
 
 - Les méthodes d'entête et de pied ont été écrites manuellement.
 - Les 3 méthodes d'affichage de page ont été générées par l'IA, après lui avoir précisé qu'il est préférable d'utiliser une méthode d'entête et de fin, plutôt que de les écrire en dur dans une autre méthode.
-- j'ai fait des corrections par-ci, par-là et ajouter des méthodes pour dessiner correctement le plateau
-- par contre les méthodes de génération des pages fournies pas l'ia sont à revoir
-- test de la classe SquadroUIGenerator ne passe pas, elle affiche 2 fois l'entete du document 
-- (après avoir vérifié c'est parce que nous avons mis des tests a la fin de SquadroUIGenerator )
--On ajoute une modification dans la classe SquadroUIGenerator.php sur la methode pageConfirmerMouvement pour inclure un formulaire permettant a l'utilisateur de confirmer son déplacement. On affiche les coordonnées de la pièce sélectionné. De plus, POST nous permet d'envoyer les coordonnés à un nouveau fichier processMove.php. On a également un bouton de confirmation et d'annulation. La confirmation est avec un submit, l'annulation nous renvoie sur la page précédente.
--Le fichier processMove.php recupère d abord les coordonnes de x et y envoyé par le formulaire, il vérifie que ces valeurs sont valide. Il met a jour le plateau en fonction du mouvement. Et redirige vers la page principale apres le déplacement.
+- J'ai fait des corrections par-ci, par-là et ajouté des méthodes pour dessiner correctement le plateau.
+- Par contre, les méthodes de génération des pages fournies par l'IA sont à revoir.
+- **Test de la classe `SquadroUIGenerator` :** il ne passe pas, car elle affiche deux fois l'entête du document.
+  - Après vérification, cela est dû au fait que nous avons mis des tests à la fin de `SquadroUIGenerator`.
+
+---
+
+## Modifications dans `SquadroUIGenerator.php`
+
+- **Ajout d'un formulaire dans `pageConfirmerMouvement` :**  
+  - Permet à l'utilisateur de **confirmer son déplacement**.
+  - Affiche les **coordonnées de la pièce sélectionnée**.
+  - Utilisation de **POST** pour envoyer les coordonnées à un nouveau fichier `processMove.php`.
+  - Deux boutons :
+    - **Confirmation** : soumission du formulaire.
+    - **Annulation** : retour à la page précédente.
+
+---
+
+## Rédaction de `processMove.php`
+
+- Récupération des coordonnées **x** et **y** envoyées par le formulaire.
+- Vérification de la validité des coordonnées.
+- Mise à jour du plateau en fonction du mouvement.
+- Redirection vers la **page principale après le déplacement**.
+
+---
+
+## Corrections sur l'utilisation des méthodes
+
+- L'IA utilisait la méthode `deplacerPiece`, mais il est **préférable d'utiliser** `jouePiece` de la classe `ActionSquadro`.
+- Pour gérer la victoire d'un joueur, l'IA utilisait `partieTerminee()` (méthode inexistante).
+  - **Correction :** remplacement par `remporteVictoire` de `ActionSquadro`, qui fait déjà cette vérification.
+- Pour cela, nous avons dû :
+  - Renvoyer la classe `ActionSquadro` à l'IA.
+  - Lui demander de **réécrire `processMove.php`** en utilisant les bonnes méthodes.
+  - **Ajouter la PHPDoc** en même temps.
