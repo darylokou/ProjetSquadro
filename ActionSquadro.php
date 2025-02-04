@@ -33,9 +33,8 @@ class ActionSquadro
         if ($piece->getCouleur() === PieceSquadro::VIDE || $piece->getCouleur() === PieceSquadro::NEUTRE) {
             return false;
         }
-        $destination = $this->plateau->getCoordDestination($x, $y);
-        $pieceDestination = $this->plateau->getPiece($destination[0], $destination[1]);
-        return $pieceDestination->getCouleur() === PieceSquadro::VIDE;
+        $destination = $this->plateau->getDestination($x, $y);
+        return $destination->getCouleur() === PieceSquadro::VIDE;
     }
 
     /**
@@ -58,14 +57,14 @@ class ActionSquadro
         // Gère le recul des pièces adverses lorsqu'une pièce est déplacée
         if ($piece->getCouleur() === PieceSquadro::BLANC) {
             for ($j = $y + 1; $j < $destY; $j++) {
-                if ($this->plateau->getPiece($x, $j) != PieceSquadro::VIDE) {
+                if ($this->plateau->getPiece($x, $j)->getCouleur() != PieceSquadro::VIDE) {
                     $this->reculePiece($x, $j);
                     $destY = $j + 1;
                 }
             }
-        } elseif ($piece->getCouleur() === PieceSquadro::NOIR) {
+        } else {
             for ($i = $x + 1; $i < $destX; $i++) {
-                if ($this->plateau->getPiece($i, $y) != PieceSquadro::VIDE) {
+                if ($this->plateau->getPiece($i, $y)->getCouleur() != PieceSquadro::VIDE) {
                     $this->reculePiece($i, $y);
                     $destX = $i + 1;
                 }
@@ -103,10 +102,17 @@ class ActionSquadro
         // Réinitialise une pièce à sa position de départ
         $piece = $this->plateau->getPiece($x, $y);
         if ($piece->getCouleur() === PieceSquadro::BLANC) {
-            $this->plateau->setPiece(PieceSquadro::initBlancOuest(), $x, 0);
+            if ($piece->getDirection() === PieceSquadro::EST)
+                $this->plateau->setPiece($piece, $x, 0);
+            else
+                $this->plateau->setPiece($piece, $x, 6);
         } elseif ($piece->getCouleur() === PieceSquadro::NOIR) {
-            $this->plateau->setPiece(PieceSquadro::initNoirSud(), 6, $y);
+            if ($piece->getDirection() === PieceSquadro::NORD)
+                $this->plateau->setPiece($piece, 6, $y);
+            else
+                $this->plateau->setPiece($piece, 0, $y);
         }
+        $this->plateau->setPiece(PieceSquadro::initVide(), $x, $y);
     }
 
     /**
