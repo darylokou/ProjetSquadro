@@ -77,5 +77,5 @@ if ($actionSquadro->remporteVictoire(PieceSquadro::BLANC)) {
 }
 
 // Redirection vers la page du jeu après le mouvement réussi
-header("Location: jeu.php");
+header("Location: index.php");
 exit();
