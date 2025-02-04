@@ -121,3 +121,5 @@ Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en c
 - par contre les méthodes de génération des pages fournies pas l'ia sont à revoir
 - test de la classe SquadroUIGenerator ne passe pas, elle affiche 2 fois l'entete du document 
 - (après avoir vérifié c'est parce que nous avons mis des tests a la fin de SquadroUIGenerator )
+-On ajoute une modification dans la classe SquadroUIGenerator.php sur la methode pageConfirmerMouvement pour inclure un formulaire permettant a l'utilisateur de confirmer son déplacement. On affiche les coordonnées de la pièce sélectionné. De plus, POST nous permet d'envoyer les coordonnés à un nouveau fichier processMove.php. On a également un bouton de confirmation et d'annulation. La confirmation est avec un submit, l'annulation nous renvoie sur la page précédente.
+-Le fichier processMove.php recupère d abord les coordonnes de x et y envoyé par le formulaire, il vérifie que ces valeurs sont valide. Il met a jour le plateau en fonction du mouvement. Et redirige vers la page principale apres le déplacement.
