@@ -112,29 +112,38 @@ class SquadroUIGenerator
     }
 
     /**
-     * Génère la page de confirmation de mouvement.
+     * Génère la page de confirmation de mouvement avec un formulaire.
      *
-     * @param int $x La coordonnée x de la pièce.
-     * @param int $y La coordonnée y de la pièce.
+     * @param int $x La coordonnée x de la pièce sélectionnée.
+     * @param int $y La coordonnée y de la pièce sélectionnée.
      * @return string Le code HTML de la page de confirmation de mouvement.
      */
     public static function pageConfirmerMouvement(int $x, int $y): string
     {
-        // Utilisation de la méthode d'entête de ton ami
+        // Générer l'entête de la page
         $html = self::entete("Confirmer le mouvement");
 
-        // Contenu spécifique à la page de confirmation de mouvement
+        // Contenu de la page avec un formulaire pour confirmer le déplacement
         $html .= '<div class="container has-text-centered">
-                    <h2 class="title">Confirmer le mouvement</h2>
-                    <p>Vous avez choisi la case (' . $x . ', ' . $y . ').</p>
-                    <p><a class="button is-link">Confirmer</a></p>
-                  </div>';
+                <h2 class="title">Confirmer le mouvement</h2>
+                <p>Vous avez choisi de déplacer la pièce située en (' . $x . ', ' . $y . ').</p>
+                
+                <form method="post" action="processMove.php">
+                    <input type="hidden" name="x" value="' . $x . '">
+                    <input type="hidden" name="y" value="' . $y . '">
+                    <div class="buttons is-centered">
+                        <button type="submit" class="button is-success">Confirmer</button>
+                        <a href="index.php" class="button is-danger">Annuler</a>
+                    </div>
+                </form>
+              </div>';
 
-        // Fermeture de la page en utilisant la méthode pied() de ton ami
+        // Ajouter le pied de page
         $html .= self::pied();
 
         return $html;
     }
+
 
     /**
      * Méthode pour générer l'en-tête HTML.
