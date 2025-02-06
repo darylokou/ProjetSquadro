@@ -20,14 +20,14 @@ class SquadroUIGenerator
      * @return string Le code HTML de la page.
      */
     //public static function pageJouerPiece(array $pieces, int $x, int $y): string
-    public static function pageJouerPiece(PlateauSquadro $plateau, String $joueur): string
+    public static function pageJouerPiece(PlateauSquadro $plateau, string $joueur): string
     {
         // Utilisation de la méthode d'entête de ton ami
         $html = self::entete("Choisir une pièce à jouer");
 
         // Contenu spécifique à la page "Jouer une pièce"
         $html .= '<div class="container has-text-centered">
-                    <h2 class="title">'.$joueur .' joue </h2>';
+                    <h2 class="title">' . $joueur . ' joue </h2>';
 
 //        // Afficher chaque pièce disponible pour le joueur
 //        $html .= '<div class="buttons">';
@@ -74,8 +74,10 @@ class SquadroUIGenerator
                     <h2 class="title">Vous jouez avec quelles pièces?</h2>
                     <form method="post" action="traiteForm.php" class="field is-grouped is-grouped-centered">
                     <div class="control">
+                        <input type="hidden" name="action" value="ChoisirPiece">
                         <input class="button is-link" type="submit" name="joueur" value="Blanc"/>
                         <input class="button is-link" type="submit" name="joueur" value="Noir"/>
+                        
                     </form>
                   </div>';
 
@@ -92,18 +94,18 @@ class SquadroUIGenerator
      * @param String $joueur
      * @return string Le code HTML de la page de fin de jeu.
      */
-    public static function pageFinDeJeu(PlateauSquadro $plateau, String $joueur): string
+    public static function pageFinDeJeu(PlateauSquadro $plateau, string $joueur): string
     {
         // Utilisation de la méthode d'entête de ton ami
         $html = self::entete("Fin de la Partie");
 
         // Contenu spécifique à la page de fin de jeu
         $html .= '<div class="container has-text-centered">
-                    <h2 class="title">'. $joueur.' a gagné</h2>
+                    <h2 class="title">' . $joueur . ' a gagné</h2>
                     <p><a class="button is-link">Retour à l\'accueil</a></p>
                   </div>
                   ';
-        $html .=self::plateauDeJeu($plateau, $joueur);
+        $html .= self::plateauDeJeu($plateau, $joueur);
 
         // Fermeture de la page en utilisant la méthode pied() de ton ami
         $html .= self::pied();
@@ -166,7 +168,7 @@ class SquadroUIGenerator
   <section class="hero is-link">
     <div class="hero-body has-text-centered"> 
         <p class="title is-spaced"> Squadro </p>
-        <p class="subtitle">'. $title .'</p>
+        <p class="subtitle">' . $title . '</p>
     </div>
   </section>
     ';
@@ -191,7 +193,7 @@ class SquadroUIGenerator
      *
      * @return string Le code HTML du plateau de jeu.
      */
-    public static function plateauDeJeu(PlateauSquadro $plateau, String $joueur): string
+    public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): string
     {
         $jouableBlanc = $joueur == "Blanc";
         $jouableNoir = !$jouableBlanc;

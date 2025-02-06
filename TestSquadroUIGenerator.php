@@ -12,8 +12,9 @@ $html = ' ';
 //$html = SquadroUIGenerator::entete("Plateau de jeu");
 //$html .= SquadroUIGenerator::plateauDeJeu($plateau);
 //$html .= SquadroUIGenerator::pied();
-$html = SquadroUIGenerator::pageAccueil();
+//$html = SquadroUIGenerator::pageAccueil();
 //$html = SquadroUIGenerator::pageFinDeJeu($plateau,"Les Blancs ont gagné");
+$html .= SquadroUIGenerator::pageJouerPiece($plateau,'Blanc');
 echo $html;
 
 
