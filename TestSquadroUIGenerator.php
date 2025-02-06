@@ -13,8 +13,8 @@ $html = ' ';
 //$html .= SquadroUIGenerator::plateauDeJeu($plateau);
 //$html .= SquadroUIGenerator::pied();
 //$html = SquadroUIGenerator::pageAccueil();
-//$html = SquadroUIGenerator::pageFinDeJeu($plateau,"Les Blancs ont gagné");
-$html .=  SquadroUIGenerator::pageConfirmerMouvement(3, 0);
+$html .= SquadroUIGenerator::pageFinDeJeu($plateau,"Blanc");
+//$html .=  SquadroUIGenerator::pageConfirmerMouvement(3, 0);
 
 echo $html;
 

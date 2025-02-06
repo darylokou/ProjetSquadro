@@ -133,6 +133,7 @@ Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en c
   - Deux boutons :
     - **Confirmation** : soumission du formulaire.
     - **Annulation** : retour à la page précédente.
+    - Dans la méthode plateauJeu, on a associé les cases ( boutons ) à des formulaires, car la premiere version de l'IA n'en n'avait pas mise.
 
 ---
 
