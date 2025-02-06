@@ -51,7 +51,7 @@ if (!$actionSquadro->estJouablePiece($x, $y)) {
  * @param int $y Coordonnée Y de la pièce.
  * @return bool Retourne true si le déplacement a été effectué, sinon false.
  */
-$actionReussie = $actionSquadro->jouePiece($x, $y);
+//$actionReussie = $actionSquadro->jouePiece($x, $y);
 
 if (!$actionReussie) {
     die("Erreur : Impossible de déplacer la pièce.");
@@ -78,4 +78,5 @@ if ($actionSquadro->remporteVictoire(PieceSquadro::BLANC)) {
 
 // Redirection vers la page du jeu après le mouvement réussi
 header("Location: index.php");
+$_SESSION['etat'] = 'choixPiece';
 exit();

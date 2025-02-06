@@ -7,7 +7,13 @@ switch ($_POST['action']){
     case 'ChoisirPiece':
         $_SESSION['joueur'] = $_POST['joueur'];
         $_SESSION['etat'] = 'choixPiece';
-        header('HTTP/1.1 303 See Other');
-        header('Location: index.php');
         break;
+    case 'ConfirmerChoix':
+        $_SESSION['etat'] = 'ConfirmationPiece';
+        $_SESSION['xPiece'] = $_POST['x'];
+        $_SESSION['yPiece'] = $_POST['y'];
+        break;
+
 }
+header('HTTP/1.1 303 See Other');
+header('Location: index.php');

@@ -14,7 +14,8 @@ $html = ' ';
 //$html .= SquadroUIGenerator::pied();
 //$html = SquadroUIGenerator::pageAccueil();
 //$html = SquadroUIGenerator::pageFinDeJeu($plateau,"Les Blancs ont gagné");
-$html .= SquadroUIGenerator::pageJouerPiece($plateau,'Blanc');
+$html .=  SquadroUIGenerator::pageConfirmerMouvement(3, 0);
+
 echo $html;
 
 

@@ -17,6 +17,9 @@
             echo SquadroUIGenerator::pageAccueil();
             break;
         case 'choixPiece':
-            SquadroUIGenerator::pageJouerPiece($_SESSION['plateau'], $_SESSION['joueur']);
+            echo SquadroUIGenerator::pageJouerPiece($_SESSION['plateau'], $_SESSION['joueur']);
+            break;
+        case 'ConfirmationPiece':
+            echo SquadroUIGenerator::pageConfirmerMouvement($_SESSION['xPiece'], $_SESSION['yPiece']);
             break;
     }

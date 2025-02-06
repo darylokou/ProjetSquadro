@@ -188,50 +188,76 @@ class SquadroUIGenerator
         return $pied;
     }
 
-    /**
-     * Génère le plateau de jeu.
-     *
-     * @return string Le code HTML du plateau de jeu.
-     */
-    public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): string
-    {
-        $jouableBlanc = $joueur == "Blanc";
-        $jouableNoir = !$jouableBlanc;
-        $html = '<div class="container is-fullwidth "><br>';
-        $html .= '<table class="table is-bordered has-background-grey-light">';
-        for ($i = 0; $i < 9; $i++) {
-            $html .= '<tr>';
-            for ($j = 0; $j < 9; $j++) {
-                $html .= '<td class="p-0">';
-                if (($i == 0 || $i == 8) && ($j == 0 || $j == 8)) {
-                    $html .= PieceSquadroUI::boutonTexte('');
-                } else if ($i == 0)
-                    $html .= PieceSquadroUI::boutonTexte(($j > 1 && $j < 7) ? PlateauSquadro::NOIR_V_RETOUR[$j - 1] : '');
-                else if ($i == 8)
-                    $html .= PieceSquadroUI::boutonTexte(($j > 1 && $j < 7) ? PlateauSquadro::NOIR_V_ALLER[$j - 1] : '');
-                else if ($j == 0)
-                    $html .= PieceSquadroUI::boutonTexte(($i > 1 && $i < 7) ? PlateauSquadro::BLANC_V_ALLER[$i - 1] : '');
-                else if ($j == 8)
-                    $html .= PieceSquadroUI::boutonTexte(($i > 1 && $i < 7) ? PlateauSquadro::BLANC_V_RETOUR[$i - 1] : '');
-                else {
-                    $piece = $plateau->getPiece($i - 1, $j - 1);
-                    if ($piece->getCouleur() == PieceSquadro::VIDE) {
-                        $html .= PieceSquadroUI::boutonVide();
-                    } else if ($piece->getCouleur() == PieceSquadro::NEUTRE) {
-                        $html .= PieceSquadroUI::boutonNeutre();
-                    } else if ($piece->getCouleur() == PieceSquadro::BLANC) {
-                        $html .= PieceSquadroUI::boutonBlanc($i - 1, $j - 1, $piece, $jouableBlanc);
-                    } else if ($piece->getCouleur() == PieceSquadro::NOIR) {
-                        $html .= PieceSquadroUI::boutonNoir($i - 1, $j - 1, $piece, $jouableNoir);
-                    }
+ /**
+ * Génère le plateau de jeu avec des boutons liés à des formulaires.
+ *
+ * @param PlateauSquadro $plateau L'état actuel du plateau.
+ * @param string $joueur Le joueur actif ("Blanc" ou "Noir").
+ * @return string Le code HTML du plateau de jeu.
+ */
+public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): string
+{
+    $jouableBlanc = $joueur == "Blanc";
+    $jouableNoir = !$jouableBlanc;
+    $html = '<div class="container is-fullwidth "><br>';
+    $html .= '<table class="table is-bordered has-background-grey-light">';
+    
+    for ($i = 0; $i < 9; $i++) {
+        $html .= '<tr>';
+        for ($j = 0; $j < 9; $j++) {
+            $html .= '<td class="p-0">';
+            
+            // Coins du plateau
+            if (($i == 0 || $i == 8) && ($j == 0 || $j == 8)) {
+                $html .= PieceSquadroUI::boutonTexte('');
+            } 
+            // Indicateurs des mouvements noirs (haut et bas du plateau)
+            else if ($i == 0) {
+                $html .= PieceSquadroUI::boutonTexte(($j > 1 && $j < 7) ? PlateauSquadro::NOIR_V_RETOUR[$j - 1] : '');
+            } 
+            else if ($i == 8) {
+                $html .= PieceSquadroUI::boutonTexte(($j > 1 && $j < 7) ? PlateauSquadro::NOIR_V_ALLER[$j - 1] : '');
+            } 
+            // Indicateurs des mouvements blancs (gauche et droite du plateau)
+            else if ($j == 0) {
+                $html .= PieceSquadroUI::boutonTexte(($i > 1 && $i < 7) ? PlateauSquadro::BLANC_V_ALLER[$i - 1] : '');
+            } 
+            else if ($j == 8) {
+                $html .= PieceSquadroUI::boutonTexte(($i > 1 && $i < 7) ? PlateauSquadro::BLANC_V_RETOUR[$i - 1] : '');
+            } 
+            // Cases jouables avec des pièces
+            else {
+                $piece = $plateau->getPiece($i - 1, $j - 1);
+                $html .= '<form method="post" action="traiteForm.php">';
+                $html .= '<input type="hidden" name="action" value="ConfirmerChoix">';
+                $html .= '<input type="hidden" name="x" value="' . ($i - 1) . '">';
+                $html .= '<input type="hidden" name="y" value="' . ($j - 1) . '">';
+
+                if ($piece->getCouleur() == PieceSquadro::VIDE) {
+                    $html .= PieceSquadroUI::boutonVide();
+                } 
+                else if ($piece->getCouleur() == PieceSquadro::NEUTRE) {
+                    $html .= PieceSquadroUI::boutonNeutre();
+                } 
+                else if ($piece->getCouleur() == PieceSquadro::BLANC) {
+                    $html .= PieceSquadroUI::boutonBlanc($i - 1, $j - 1, $piece, $jouableBlanc);
+                } 
+                else if ($piece->getCouleur() == PieceSquadro::NOIR) {
+                    $html .= PieceSquadroUI::boutonNoir($i - 1, $j - 1, $piece, $jouableNoir);
                 }
-                $html .= '</td>';
+
+                $html .= '</form>'; // Fermeture du formulaire
             }
-            $html .= '</tr>';
+
+            $html .= '</td>';
         }
-        $html .= '</table></div>';
-        return $html;
+        $html .= '</tr>';
     }
+
+    $html .= '</table></div>';
+    return $html;
+}
+
 }
 
 
