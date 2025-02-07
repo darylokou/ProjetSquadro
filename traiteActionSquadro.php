@@ -47,6 +47,14 @@ if (!isset($_POST['action'])) {
                 unset($_SESSION['x'], $_SESSION['y']);
             }
             break;
+        case 'annulerChoix':
+            if ($_POST['etat'] != 'confirmationPiece') {
+                $_SESSION['etat'] = 'erreur';
+            } else {
+                $_SESSION['etat'] = 'choixPiece';
+                unset($_SESSION['x'], $_SESSION['y']);
+            }
+            break;
     }
 }
 header('Location: index.php');
