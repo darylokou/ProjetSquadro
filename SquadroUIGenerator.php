@@ -71,7 +71,7 @@ class SquadroUIGenerator
         // Contenu spécifique à la page d'accueil
         $html .= '<div class="container has-text-centered">
                     <h2 class="title">Vous jouez avec quelles pièces?</h2>
-                    <form method="post" action="" class="field is-grouped is-grouped-centered">
+                    <form method="post" action="traiteForm.php" class="field is-grouped is-grouped-centered">
                     <div class="control">
                         <input type="hidden" name="action" value="ChoisirPiece">
                         <input class="button is-link" type="submit" name="joueur" value="Blanc"/>
