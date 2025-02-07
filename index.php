@@ -17,10 +17,10 @@ switch ($_SESSION['etat']) {
     case 'confirmationPiece':
         $html = SquadroUIGenerator::pageConfirmerMouvement($_SESSION['x'], $_SESSION['y']);
         break;
-    case 'Victoire':
+    case 'victoire':
         $html = SquadroUIGenerator::pageFinDeJeu($_SESSION['plateau'], $_SESSION['gagnant']);
         break;
-    case 'Erreur':
+    case 'erreur':
         $html = SquadroUIGenerator::pageErreur();
         break;
     case 'choixPiece':
