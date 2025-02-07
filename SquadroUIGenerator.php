@@ -101,11 +101,14 @@ class SquadroUIGenerator
         // Contenu spécifique à la page de fin de jeu
         $html .= '<div class="container has-text-centered">
                     <h2 class="title">' . $joueur . ' a gagné</h2>
-                    <p><a class="button is-link">Retour à l\'accueil</a></p>
+                    <form action="traiteForm.php" method="post">
+                    <p><button class="button is-link" name="retour" value="accueil">Retour à l\'accueil</button></p>
+</form>
+                    
                   </div>
                   ';
 
-        $html .= self::plateauDeJeu($plateau, $joueur);
+        $html .= self::plateauDeJeu($plateau, '');
 
         // Fermeture de la page en utilisant la méthode pied() de ton ami
         $html .= self::pied();

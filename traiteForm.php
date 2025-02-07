@@ -18,3 +18,6 @@ elseif (isset($_POST['action'])){
     elseif ($action=='AnnulerDeplacement')
         echo "Origine : page ConfirmerMouvement. Vous avez annulé le déplacement de la pièce (".$_POST['x'].','.$_POST['y'].')';
 }
+elseif (isset($_POST['retour'])){
+    echo "Retour à la page d'accueil";
+}
