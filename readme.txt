@@ -155,3 +155,17 @@ Ainsi, les classes `PieceSquadroUI` et `TestSquadroUI` ont été modifiées en c
   - Renvoyer la classe `ActionSquadro` à l'IA.
   - Lui demander de **réécrire `processMove.php`** en utilisant les bonnes méthodes.
   - **Ajouter la PHPDoc** en même temps.
+  
+  ---
+
+## Correction de l'approche sur l'Étape 2
+
+Nous nous sommes trompés dans l'approche de l'Étape 2.  
+
+À partir du début du **Run 2**, nous avions déjà pris en compte **la gestion des états et des actions**, ce qui **n'était pas demandé** pour cette phase du projet.  
+
+Nous avons donc dû **reprendre correctement l'Étape 2**, cette fois en nous contentant simplement :  
+- **D'afficher les pages avec les formulaires**.  
+- **D'afficher les informations transmises par les formulaires**, sans gérer les actions associées.  
+
+  
