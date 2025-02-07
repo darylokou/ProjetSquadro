@@ -17,7 +17,7 @@ if (!isset($_POST['action'])) {
                 $_SESSION['joueur'] = $_POST['joueur'];
             }
             break;
-        case 'ChoisirPiece':
+        case 'choisirPiece':
             if ($_POST['etat'] != 'choixPiece') {
                 $_SESSION['etat'] = 'erreur';
             } else {
