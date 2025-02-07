@@ -55,6 +55,14 @@ if (!isset($_POST['action'])) {
                 unset($_SESSION['x'], $_SESSION['y']);
             }
             break;
+        case 'rejouer':
+            if ($_POST['etat'] != 'victoire' || $_POST['etat'] != 'erreur') {
+                $_SESSION['etat'] = 'erreur';
+            } else {
+                $_SESSION['etat'] = 'accueil';
+                session_unset();
+            }
+            break;
     }
 }
 header('Location: index.php');
