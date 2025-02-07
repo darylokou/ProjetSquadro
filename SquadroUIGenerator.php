@@ -130,7 +130,7 @@ class SquadroUIGenerator
                 <h2 class="title">Confirmer le mouvement</h2>
                 <p>Vous avez choisi de déplacer la pièce située en (' . $x . ', ' . $y . ').</p>
                 
-                <form method="post" action="">
+                <form method="post" action="traiteForm.php">
                     <input type="hidden" name="x" value="' . $x . '">
                     <input type="hidden" name="y" value="' . $y . '">
                     <div class="buttons is-centered">
@@ -228,7 +228,7 @@ public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): st
             // Cases jouables avec des pièces
             else {
                 $piece = $plateau->getPiece($i - 1, $j - 1);
-                $html .= '<form method="post" action="">';
+                $html .= '<form method="post" action="traiteForm.php">';
                 $html .= '<input type="hidden" name="action" value="ConfirmerChoix">';
                 $html .= '<input type="hidden" name="x" value="' . ($i - 1) . '">';
                 $html .= '<input type="hidden" name="y" value="' . ($j - 1) . '">';
