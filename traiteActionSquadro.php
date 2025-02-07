@@ -21,7 +21,7 @@ if (!isset($_POST['action'])) {
             if ($_POST['etat'] != 'choixPiece') {
                 $_SESSION['etat'] = 'erreur';
             } else {
-                $_SESSION['etat'] = 'ConfirmationPiece';
+                $_SESSION['etat'] = 'confirmationPiece';
                 $_SESSION['x'] = $_POST['move'][0];
                 $_SESSION['y'] = $_POST['move'][2];
             }
@@ -34,12 +34,12 @@ if (!isset($_POST['action'])) {
                 $actionSquadro->jouePiece($_SESSION['x'], $_SESSION['y']);
 
                 // Vérifier la victoire
-                if ($actionSquadro->rempoteVictoire($_SESSION['joueur'])) {
+                if ($actionSquadro->remporteVictoire($_SESSION['joueur'])) {
                     $_SESSION['etat'] = 'victoire';
                     $_SESSION['gagnant'] = $_SESSION['joueur'];
                 } else {
                     // Changer de joueur
-                    $_SESSION['joueur'] = ($_SESSION['joueur'] === 'rouge') ? 'jaune' : 'rouge';
+                    $_SESSION['joueur'] = ($_SESSION['joueur'] === 'Blanc') ? 'Noir' : 'Blanc';
                     $_SESSION['etat'] = 'choixPiece';
                 }
 
