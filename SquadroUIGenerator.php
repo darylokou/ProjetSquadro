@@ -134,8 +134,8 @@ class SquadroUIGenerator
                     <input type="hidden" name="x" value="' . $x . '">
                     <input type="hidden" name="y" value="' . $y . '">
                     <div class="buttons is-centered">
-                        <button type="submit" class="button is-success">Confirmer</button>
-                        <a href="" class="button is-danger">Annuler</a>
+                        <button type="submit" class="button is-success" name="action" value="ConfirmerDeplacement">Confirmer</button>
+                        <button type="submit" class="button is-danger" name="action" value="AnnulerDeplacement">Annuler</button>
                     </div>
                 </form>
               </div>';
@@ -229,7 +229,7 @@ public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): st
             else {
                 $piece = $plateau->getPiece($i - 1, $j - 1);
                 $html .= '<form method="post" action="traiteForm.php">';
-                $html .= '<input type="hidden" name="action" value="ConfirmerChoix">';
+                $html .= '<input type="hidden" name="action" value="ChoisirPiece">';
                 $html .= '<input type="hidden" name="x" value="' . ($i - 1) . '">';
                 $html .= '<input type="hidden" name="y" value="' . ($j - 1) . '">';
 
