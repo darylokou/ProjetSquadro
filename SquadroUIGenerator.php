@@ -14,9 +14,8 @@ class SquadroUIGenerator
     /**
      * Génère une page HTML pour afficher les pièces disponibles à jouer pour le joueur actif.
      *
-     * @param array $pieces Liste des pièces du joueur actif à afficher.
-     * @param int $x Coordonnée X de la case à jouer.
-     * @param int $y Coordonnée Y de la case à jouer.
+     * @param PlateauSquadro $plateau
+     * @param string $joueur
      * @return string Le code HTML de la page.
      */
     //public static function pageJouerPiece(array $pieces, int $x, int $y): string
@@ -72,7 +71,7 @@ class SquadroUIGenerator
         // Contenu spécifique à la page d'accueil
         $html .= '<div class="container has-text-centered">
                     <h2 class="title">Vous jouez avec quelles pièces?</h2>
-                    <form method="post" action="traiteForm.php" class="field is-grouped is-grouped-centered">
+                    <form method="post" action="" class="field is-grouped is-grouped-centered">
                     <div class="control">
                         <input type="hidden" name="action" value="ChoisirPiece">
                         <input class="button is-link" type="submit" name="joueur" value="Blanc"/>
@@ -131,12 +130,12 @@ class SquadroUIGenerator
                 <h2 class="title">Confirmer le mouvement</h2>
                 <p>Vous avez choisi de déplacer la pièce située en (' . $x . ', ' . $y . ').</p>
                 
-                <form method="post" action="processMove.php">
+                <form method="post" action="">
                     <input type="hidden" name="x" value="' . $x . '">
                     <input type="hidden" name="y" value="' . $y . '">
                     <div class="buttons is-centered">
                         <button type="submit" class="button is-success">Confirmer</button>
-                        <a href="index.php" class="button is-danger">Annuler</a>
+                        <a href="" class="button is-danger">Annuler</a>
                     </div>
                 </form>
               </div>';
@@ -229,7 +228,7 @@ public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): st
             // Cases jouables avec des pièces
             else {
                 $piece = $plateau->getPiece($i - 1, $j - 1);
-                $html .= '<form method="post" action="traiteForm.php">';
+                $html .= '<form method="post" action="">';
                 $html .= '<input type="hidden" name="action" value="ConfirmerChoix">';
                 $html .= '<input type="hidden" name="x" value="' . ($i - 1) . '">';
                 $html .= '<input type="hidden" name="y" value="' . ($j - 1) . '">';
