@@ -28,7 +28,7 @@ class TestPieceSquadroUI {
      */
     public static function testCaseVide() {
         $output = PieceSquadroUI::boutonVide();
-        $expected = '<button class="case vide" disabled></button>';
+        $expected = '<button class="button has-background-grey-light is-medium is-square" disabled><span class="icon is-medium"></span></button>';
         assert($output === $expected, "Test case vide échoué. Output: $output");
         echo "Test case vide réussi.\n";
     }
@@ -38,7 +38,7 @@ class TestPieceSquadroUI {
      */
     public static function testCaseNeutre() {
         $output = PieceSquadroUI::boutonNeutre();
-        $expected = '<button class="case neutre" disabled></button>';
+        $expected = '<button class="button has-background-grey-darker is-medium is-square" disabled><span class="icon is-medium"></span></button>';
         assert($output === $expected, "Test case neutre échoué. Output: $output");
         echo "Test case neutre réussi.\n";
     }
@@ -49,7 +49,7 @@ class TestPieceSquadroUI {
     public static function testPieceBlancheActive() {
         $piece = PieceSquadro::initBlancEst();
         $output = PieceSquadroUI::boutonBlanc(2 , 3, $piece, true);
-        $expected = '<button class="case blanc actif" name="coord" value="2,3">BE</button>';
+        $expected = '<button class="button has-background-white is-medium is-square has-text-dark" ' . ' name="move" value="' . 2 . ',' . 3 . '"><span class="icon is-medium">' . "￫" . '</span></button>';
         assert($output === $expected, "Test pièce blanche active échoué. Output: $output");
         echo "Test pièce blanche active réussi.\n";
     }
@@ -60,7 +60,7 @@ class TestPieceSquadroUI {
     public static function testPieceBlancheInactive() {
         $piece = PieceSquadro::initBlancOuest();
         $output = PieceSquadroUI::boutonBlanc(4, 1, $piece, false );
-        $expected = '<button class="case blanc inactif" disabled>BO</button>';
+        $expected = '<button class="button has-background-white is-medium is-square has-text-dark" '. "disabled" . ' name="move" value="' . 4 . ',' . 1 . '"><span class="icon is-medium">' . "￩" . '</span></button>';
         assert($output === $expected, "Test pièce blanche inactive échoué. Output: $output");
         echo "Test pièce blanche inactive réussi.\n";
     }
@@ -71,7 +71,7 @@ class TestPieceSquadroUI {
     public static function testPieceNoireActive() {
         $piece = PieceSquadro::initNoirSud();
         $output = PieceSquadroUI::boutonNoir(5, 0,$piece, true );
-        $expected = '<button class="case noir actif" name="coord" value="5,0">NS</button>';
+        $expected = '<button class="button has-background-black is-medium is-square has-text-white" ' . '' . ' name="move" value="' . 5 . ',' . 0 . '"><span class="icon is-medium">' . "↓" . '</span></button>';
         assert($output === $expected, "Test pièce noire active échoué. Output: $output");
         echo "Test pièce noire active réussi.\n";
     }
@@ -82,7 +82,7 @@ class TestPieceSquadroUI {
     public static function testPieceNoireInactive() {
         $piece = PieceSquadro::initNoirNord();
         $output = PieceSquadroUI::boutonNoir(0, 6,$piece, false );
-        $expected = '<button class="case noir inactif" disabled>NN</button>';
+        $expected = '<button class="button has-background-black is-medium is-square has-text-white" ' . 'disabled' . ' name="move" value="' . 0 . ',' . 6 . '"><span class="icon is-medium">' . "↑" . '</span></button>';
         assert($output === $expected, "Test pièce noire inactive échoué. Output: $output");
         echo "Test pièce noire inactive réussi.\n";
     }

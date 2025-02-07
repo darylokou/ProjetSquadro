@@ -105,6 +105,7 @@ class SquadroUIGenerator
                     <p><a class="button is-link">Retour à l\'accueil</a></p>
                   </div>
                   ';
+
         $html .= self::plateauDeJeu($plateau, $joueur);
 
         // Fermeture de la page en utilisant la méthode pied() de ton ami
