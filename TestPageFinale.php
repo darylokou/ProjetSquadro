@@ -7,3 +7,4 @@ require_once 'SquadroUIGenerator.php';
 
 $plateau = new PlateauSquadro();
 $html = SquadroUIGenerator::pageFinDeJeu($plateau,"Blanc");
+echo $html;
