@@ -58,8 +58,11 @@ if (!isset($_POST['action'])) {
             }
             break;
         case 'rejouer':
-                $_SESSION['etat'] = 'accueil';
+            if ($_SESSION['etat'] != 'victoire' && $_SESSION['etat'] != 'erreur') {
+                $_SESSION['etat'] = 'erreur';
+            }else{
                 session_unset();
+                }
             break;
     }
 }
