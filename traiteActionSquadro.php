@@ -11,14 +11,15 @@ if (!isset($_POST['action'])) {
     $actionSquadro = $_SESSION['actionSquadro'];
     switch ($action) {
         case "commencerPartie" :
-            if ($_POST['etat'] != 'accueil') {
+            if ($_SESSION['etat'] != 'accueil') {
                 $_SESSION['etat'] = 'erreur';
             } else {
+                $_SESSION['etat'] = 'choixPiece';
                 $_SESSION['joueur'] = $_POST['joueur'];
             }
             break;
         case 'choisirPiece':
-            if ($_POST['etat'] != 'choixPiece') {
+            if ($_SESSION['etat'] != 'choixPiece') {
                 $_SESSION['etat'] = 'erreur';
             } else {
                 $_SESSION['etat'] = 'confirmationPiece';
@@ -27,14 +28,15 @@ if (!isset($_POST['action'])) {
             }
             break;
         case 'confirmerChoix':
-            if ($_POST['etat'] != 'confirmationPiece') {
+            if ($_SESSION['etat'] != 'confirmationPiece') {
                 $_SESSION['etat'] = 'erreur';
             } else {
                 // Déplacement de la pièce
                 $actionSquadro->jouePiece($_SESSION['x'], $_SESSION['y']);
 
                 // Vérifier la victoire
-                if ($actionSquadro->remporteVictoire($_SESSION['joueur'])) {
+                $couleur = ($_SESSION['joueur'] == 'Blanc')?PieceSquadro::BLANC:PieceSquadro::NOIR;
+                if ($actionSquadro->remporteVictoire($couleur)) {
                     $_SESSION['etat'] = 'victoire';
                     $_SESSION['gagnant'] = $_SESSION['joueur'];
                 } else {
@@ -48,7 +50,7 @@ if (!isset($_POST['action'])) {
             }
             break;
         case 'annulerChoix':
-            if ($_POST['etat'] != 'confirmationPiece') {
+            if ($_SESSION['etat'] != 'confirmationPiece') {
                 $_SESSION['etat'] = 'erreur';
             } else {
                 $_SESSION['etat'] = 'choixPiece';
@@ -56,13 +58,10 @@ if (!isset($_POST['action'])) {
             }
             break;
         case 'rejouer':
-            if ($_POST['etat'] != 'victoire' || $_POST['etat'] != 'erreur') {
-                $_SESSION['etat'] = 'erreur';
-            } else {
                 $_SESSION['etat'] = 'accueil';
                 session_unset();
-            }
             break;
     }
 }
+
 header('Location: index.php');

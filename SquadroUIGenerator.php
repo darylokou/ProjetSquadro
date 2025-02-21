@@ -27,29 +27,6 @@ class SquadroUIGenerator
         // Contenu spécifique à la page "Jouer une pièce"
         $html .= '<div class="container has-text-centered">
                     <h2 class="title">' . $joueur . ' joue </h2>';
-
-//        // Afficher chaque pièce disponible pour le joueur
-//        $html .= '<div class="buttons">';
-//        foreach ($pieces as $piece) {
-//            // Vérifier si la pièce est jouable
-//            $jouable = true; // On suppose que toutes les pièces sont jouables ici, à adapter selon la logique du jeu
-//
-//            if ($piece->getCouleur() === PieceSquadro::BLANC) {
-//                // Ajouter le bouton pour la pièce blanche
-//                $html .= PieceSquadroUI::boutonBlanc($x, $y, $piece, $jouable);
-//            } elseif ($piece->getCouleur() === PieceSquadro::NOIR) {
-//                // Ajouter le bouton pour la pièce noire
-//                $html .= PieceSquadroUI::boutonNoir($x, $y, $piece, $jouable);
-//            }
-//        }
-//        $html .= '</div>'; // Fermeture des boutons
-//
-//        // Ajouter un formulaire pour soumettre le mouvement
-//        $html .= '<form method="post" action="processMove.php">
-//                    <input type="hidden" name="x" value="' . $x . '">
-//                    <input type="hidden" name="y" value="' . $y . '">
-//                    <input type="submit" class="button is-primary" value="Confirmer le mouvement">
-//                  </form>';
         $html .= SquadroUIGenerator::plateauDeJeu($plateau, $joueur);
 
         // Fermeture de la page en utilisant la méthode pied() de ton ami
@@ -71,9 +48,9 @@ class SquadroUIGenerator
         // Contenu spécifique à la page d'accueil
         $html .= '<div class="container has-text-centered">
                     <h2 class="title">Vous jouez avec quelles pièces?</h2>
-                    <form method="post" action="traiteForm.php" class="field is-grouped is-grouped-centered">
+                    <form method="post" action="traiteActionSquadro.php" class="field is-grouped is-grouped-centered">
                     <div class="control">
-                        <input type="hidden" name="action" value="ChoisirPiece">
+                        <input type="hidden" name="action" value="commencerPartie"/>
                         <input class="button is-link" type="submit" name="joueur" value="Blanc"/>
                         <input class="button is-link" type="submit" name="joueur" value="Noir"/>
                         
@@ -101,8 +78,8 @@ class SquadroUIGenerator
         // Contenu spécifique à la page de fin de jeu
         $html .= '<div class="container has-text-centered">
                     <h2 class="title">' . $joueur . ' a gagné</h2>
-                    <form action="traiteForm.php" method="post">
-                    <p><button class="button is-link" name="retour" value="accueil">Retour à l\'accueil</button></p>
+                    <form action="traiteActionSquadro.php" method="post">
+                    <p><button class="button is-link" name="action" value="rejouer">Retour à l\'accueil</button></p>
 </form>
                     
                   </div>
@@ -133,12 +110,12 @@ class SquadroUIGenerator
                 <h2 class="title">Confirmer le mouvement</h2>
                 <p>Vous avez choisi de déplacer la pièce située en (' . $x . ', ' . $y . ').</p>
                 
-                <form method="post" action="traiteForm.php">
+                <form method="post" action="traiteActionSquadro.php">
                     <input type="hidden" name="x" value="' . $x . '">
                     <input type="hidden" name="y" value="' . $y . '">
                     <div class="buttons is-centered">
-                        <button type="submit" class="button is-success" name="action" value="ConfirmerDeplacement">Confirmer</button>
-                        <button type="submit" class="button is-danger" name="action" value="AnnulerDeplacement">Annuler</button>
+                        <button type="submit" class="button is-success" name="action" value="confirmerChoix">Confirmer</button>
+                        <button type="submit" class="button is-danger" name="action" value="annulerChoix">Annuler</button>
                     </div>
                 </form>
               </div>';
@@ -226,10 +203,8 @@ class SquadroUIGenerator
                 } // Cases jouables avec des pièces
                 else {
                     $piece = $plateau->getPiece($i - 1, $j - 1);
-                    $html .= '<form method="post" action="traiteForm.php">';
-                    $html .= '<input type="hidden" name="action" value="ChoisirPiece">';
-                    $html .= '<input type="hidden" name="x" value="' . ($i - 1) . '">';
-                    $html .= '<input type="hidden" name="y" value="' . ($j - 1) . '">';
+                    $html .= '<form method="post" action="traiteActionSquadro.php">';
+                    $html .= '<input type="hidden" name="action" value="choisirPiece">';
 
                     if ($piece->getCouleur() == PieceSquadro::VIDE) {
                         $html .= PieceSquadroUI::boutonVide();
@@ -267,8 +242,8 @@ class SquadroUIGenerator
         // Contenu spécifique à la page d'erreur
         $html .= '<div class="container has-text-centered">
                 <h2 class="title">Une erreur s\'est produite</h2>
-                <form action="traiteForm.php" method="post">
-                    <p><button class="button is-link" name="retour" value="accueil">Retour à l\'accueil</button></p>
+                <form action="traiteActionSquadro.php" method="post">
+                    <p><button class="button is-link" name="action" value="rejouer">Retour à l\'accueil</button></p>
 </form>
                     
                   </div>
