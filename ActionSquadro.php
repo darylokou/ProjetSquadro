@@ -56,19 +56,38 @@ class ActionSquadro
 
         // Gère le recul des pièces adverses lorsqu'une pièce est déplacée
         if ($piece->getCouleur() === PieceSquadro::BLANC) {
-            for ($j = $y + 1; $j < $destY; $j++) {
-                if ($this->plateau->getPiece($x, $j)->getCouleur() != PieceSquadro::VIDE) {
-                    $this->reculePiece($x, $j);
-                    $destY = $j + 1;
+            if ($piece->getDirection() === PieceSquadro::EST) {
+                for ($j = $y + 1; $j < $destY; $j++) {
+                    if ($this->plateau->getPiece($x, $j)->getCouleur() != PieceSquadro::VIDE) {
+                        $this->reculePiece($x, $j);
+                        $destY = $j + 1;
+                    }
+                }
+            } else {
+                for ($j = $y - 1; $j > $destY; $j--) {
+                    if ($this->plateau->getPiece($x, $j)->getCouleur() != PieceSquadro::VIDE) {
+                        $this->reculePiece($x, $j);
+                        $destY = $j - 1;
+                    }
                 }
             }
-        } else {
-            for ($i = $x + 1; $i < $destX; $i++) {
-                if ($this->plateau->getPiece($i, $y)->getCouleur() != PieceSquadro::VIDE) {
-                    $this->reculePiece($i, $y);
-                    $destX = $i + 1;
+        } elseif ($piece->getCouleur() === PieceSquadro::NOIR) {
+            if ($piece->getDirection() === PieceSquadro::NORD) {
+                for ($i = $x - 1; $i > $destX; $i--) {
+                    if ($this->plateau->getPiece($i, $y)->getCouleur() != PieceSquadro::VIDE) {
+                        $this->reculePiece($i, $y);
+                        $destX = $i - 1;
+                    }
+                }
+            } else {
+                for ($i = $x + 1; $i < $destX; $i++) {
+                    if ($this->plateau->getPiece($i, $y)->getCouleur() != PieceSquadro::VIDE) {
+                        $this->reculePiece($i, $y);
+                        $destX = $i + 1;
+                    }
                 }
             }
+
         }
 
         // Déplace la pièce
@@ -126,8 +145,10 @@ class ActionSquadro
         // Retire une pièce du jeu lorsqu'elle termine son parcours
         if ($couleur === PieceSquadro::BLANC) {
             $this->plateau->retireLigneJouable($rang);
+            $this->plateau->setPiece(PieceSquadro::initVide(), $rang, 0);
         } elseif ($couleur === PieceSquadro::NOIR) {
             $this->plateau->retireColonneJouable($rang);
+            $this->plateau->setPiece(PieceSquadro::initVide(), 6, $rang);
         }
     }
 
