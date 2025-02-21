@@ -32,16 +32,17 @@ if (!isset($_POST['action'])) {
                 $_SESSION['etat'] = 'erreur';
             } else {
                 // Déplacement de la pièce
-                $actionSquadro->jouePiece($_SESSION['x'], $_SESSION['y']);
+                $verifDeplacementPiece = $actionSquadro->jouePiece($_SESSION['x'], $_SESSION['y']);
+                $couleur = ($_SESSION['joueur'] == 'Blanc')?PieceSquadro::BLANC:PieceSquadro::NOIR;
 
                 // Vérifier la victoire
-                $couleur = ($_SESSION['joueur'] == 'Blanc')?PieceSquadro::BLANC:PieceSquadro::NOIR;
                 if ($actionSquadro->remporteVictoire($couleur)) {
                     $_SESSION['etat'] = 'victoire';
                     $_SESSION['gagnant'] = $_SESSION['joueur'];
                 } else {
-                    // Changer de joueur
-                    $_SESSION['joueur'] = ($_SESSION['joueur'] === 'Blanc') ? 'Noir' : 'Blanc';
+                    // Changer de joueur s'il y a déplacement de pièce
+                    if($verifDeplacementPiece)
+                        $_SESSION['joueur'] = ($_SESSION['joueur'] === 'Blanc') ? 'Noir' : 'Blanc';
                     $_SESSION['etat'] = 'choixPiece';
                 }
 
