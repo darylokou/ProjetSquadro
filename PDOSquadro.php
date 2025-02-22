@@ -30,7 +30,7 @@ class PDOSquadro
     public static function createPlayer(string $name): JoueurSquadro
     {
 	/** TODO **/
-        return new JoueurSquadro();
+        return new JoueurSquadro($name);
     }
 
     public static function selectPlayerByName(string $name): ?JoueurSquadro

@@ -1,6 +1,4 @@
 <?php
-namespace Squadro;
-use Squadro\PDOSquadro;
 
 require_once 'PDOSquadro.php';
 session_start();
