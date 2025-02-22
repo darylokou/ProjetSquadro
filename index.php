@@ -2,10 +2,23 @@
 require_once 'ActionSquadro.php';
 require_once 'SquadroUIGenerator.php';
 session_start();
-if(!isset($_SESSION['etat'])) {
+
+// Vérifier si l'utilisateur est connecté, sinon rediriger vers login.php
+if (!isset($_SESSION['joueur'])) {
+    $_SESSION['etat'] = 'login';
+}
+
+// Initialisation de l'état par défaut
+if (!isset($_SESSION['etat'])) {
     $_SESSION['etat'] = 'accueil';
     $_SESSION['plateau'] = new PlateauSquadro();
     $_SESSION['actionSquadro'] = new ActionSquadro($_SESSION['plateau']);
+}
+
+// Redirection vers login.php si l'état est "login"
+if ($_SESSION['etat'] === 'login') {
+    header("Location: login.php");
+    exit();
 }
 
 $html = "";
