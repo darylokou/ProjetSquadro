@@ -166,6 +166,22 @@ Nous nous sommes trompés dans l'approche de l'Étape 2.
 
 Nous avons donc dû **reprendre correctement l'Étape 2**, cette fois en nous contentant simplement :  
 - **D'afficher les pages avec les formulaires**.  
-- **D'afficher les informations transmises par les formulaires**, sans gérer les actions associées.  
+- **D'afficher les informations transmises par les formulaires**, sans gérer les actions associées.
+
+---
+
+## Étape 3 : Sans utilisation d'IA générative
+
+Pour l'Étape 3, nous avons décidé de **ne pas utiliser d'IA générative**.  
+Tout le code et les modifications ont été réalisés **manuellement**, en suivant les consignes du projet et en structurant nous-mêmes la logique de l'application.
+
+---
+
+## Étape 4 : Création de la classe `JoueurSquadro`
+
+Pour l'Étape 4, nous avons créé une nouvelle classe **`JoueurSquadro`**, ainsi que sa classe de test.  
+
+- Pour cette phase, nous avons utilisé **une IA générative** afin d'accélérer le développement.
+
 
   
