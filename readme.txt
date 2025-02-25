@@ -182,6 +182,7 @@ Tout le code et les modifications ont été réalisés **manuellement**, en suiv
 Pour l'Étape 4, nous avons créé une nouvelle classe **`JoueurSquadro`**, ainsi que sa classe de test.  
 
 - Pour cette phase, nous avons utilisé **une IA générative** afin d'accélérer le développement.
+- Pour l'etat home nous avons demandé à l'ia de nous modifier index.php pour gerer ce nouvel etat
 
 
   

@@ -251,6 +251,42 @@ class SquadroUIGenerator
         return $html;
     }
 
+    /**
+     * Génère la page d'accueil de la salle de jeux (Home).
+     *
+     * @return string Le code HTML de la page Home.
+     */
+    public static function pageHome(): string
+    {
+        // En-tête de la page
+        $html = self::entete("Salle de Jeux - Squadro");
+
+        // Contenu principal avec options de jeu
+        $html .= '<div class="container has-text-centered">
+                <h2 class="title">Bienvenue dans la salle de jeux</h2>
+                <p>Choisissez une option :</p>
+                
+                <div class="buttons is-centered">
+                    <form action="traiteActionSquadro.php" method="post">
+                        <button class="button is-primary" name="action" value="creerPartie">Créer une partie</button>
+                    </form>
+                    
+                    <form action="traiteActionSquadro.php" method="post">
+                        <button class="button is-link" name="action" value="rejoindrePartie">Rejoindre une partie</button>
+                    </form>
+                    
+                    <form action="traiteActionSquadro.php" method="post">
+                        <button class="button is-info" name="action" value="voirParties">Voir les parties en cours</button>
+                    </form>
+                </div>
+              </div>';
+
+        // Pied de page
+        $html .= self::pied();
+
+        return $html;
+    }
+
 }
 
 
