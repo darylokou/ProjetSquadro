@@ -38,7 +38,7 @@ class PartieSquadro {
 
     // Retourne le nom du joueur actif
     public function getNomJoueurActif(): string {
-        return $this->joueurs[$this->joueurActif]->getNom();
+        return $this->joueurs[$this->joueurActif]->getNomJoueur();
     }
 
     // Retourne l'ID de la partie
@@ -61,8 +61,8 @@ class PartieSquadro {
         return json_encode([
             'partieId' => $this->partieId,
             'joueurs' => [
-                self::PLAYER_ONE => $this->joueurs[self::PLAYER_ONE]->getNom(),
-                self::PLAYER_TWO => $this->joueurs[self::PLAYER_TWO]->getNom() ?? null
+                self::PLAYER_ONE => $this->joueurs[self::PLAYER_ONE]->getNomJoueur(),
+                self::PLAYER_TWO => $this->joueurs[self::PLAYER_TWO]->getNomJoueur() ?? null
             ],
             'joueurActif' => $this->joueurActif,
             'gameStatus' => $this->gameStatus,

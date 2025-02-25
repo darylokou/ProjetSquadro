@@ -34,7 +34,7 @@ class PDOSquadro
 
         self::$createPlayerSquadro->execute(['name' => $name]);
         $id = self::$createPlayerSquadro->fetchColumn();
-        return new JoueurSquadro($id, $name);
+        return new JoueurSquadro($name, $id);
     }
 
     public static function selectPlayerByName(string $name): ?JoueurSquadro
@@ -47,7 +47,7 @@ class PDOSquadro
 
         self::$selectPlayerByName->execute(['name' => $name]);
         $row = self::$selectPlayerByName->fetch(PDO::FETCH_ASSOC);
-        return $row ? new JoueurSquadro($row['id'], $row['joueurNom']) : null;
+        return $row ? new JoueurSquadro($row['joueurNom'], $row['id']) : null;
     }
 
     /* Requêtes préparées pour PartieSquadro */
@@ -117,7 +117,7 @@ class PDOSquadro
         self::$selectPartieSquadroById->execute(['gameId' => $gameId]);
         $row = self::$selectPartieSquadroById->fetch(PDO::FETCH_ASSOC);
 
-        return $row ? new PartieSquadro($row['partieId'], $row['playerOne'], $row['playerTwo'], $row['gameStatus'], $row['json']) : null;
+        return $row ? new PartieSquadro($row['partieId']) : null;
     }
 
     public static function getAllPartieSquadro(): array
