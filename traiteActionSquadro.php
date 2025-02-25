@@ -65,6 +65,25 @@ if (!isset($_POST['action'])) {
                 session_unset();
                 }
             break;
+
+
+        /*** action etape 4  ***/
+        case 'creerPartie':
+            // Initialiser une nouvelle partie et rediriger vers le choix de couleur
+            $_SESSION['etat'] = 'accueil';
+            $_SESSION['plateau'] = new PlateauSquadro();
+            $_SESSION['actionSquadro'] = new ActionSquadro($_SESSION['plateau']);
+            break;
+
+        case 'rejoindrePartie':
+            // Rediriger vers une liste des parties disponibles (à implémenter)
+            $_SESSION['etat'] = 'listeParties';
+            break;
+
+        case 'voirParties':
+            // Voir toutes les parties en cours (à implémenter)
+            $_SESSION['etat'] = 'listeParties';
+            break;
     }
 }
 

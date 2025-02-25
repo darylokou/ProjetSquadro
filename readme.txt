@@ -182,7 +182,8 @@ Tout le code et les modifications ont été réalisés **manuellement**, en suiv
 Pour l'Étape 4, nous avons créé une nouvelle classe **`JoueurSquadro`**, ainsi que sa classe de test.  
 
 - Pour cette phase, nous avons utilisé **une IA générative** afin d'accélérer le développement.
-- Pour l'etat home nous avons demandé à l'ia de nous modifier index.php pour gerer ce nouvel etat
+- Pour l'etat home nous avons demandé à l'ia de nous modifier index.php pour gerer ce nouvel etat, l'IA nous à rappeler qu'il fallait pas oublier de modifier SquadroUIGenerator afin de faire la methode pageHome() pour afficher les boutons permettant de Créer, Rejoindre ou Voir les parties. Il nous a donc creer pageHome().
+- Ensuite il nous a aussi rappeler de modifier traiteActionSquadro.php pour gérer les nouvelles actions creerPartie, rejoindrePartie, voirParties.
 
 
   
