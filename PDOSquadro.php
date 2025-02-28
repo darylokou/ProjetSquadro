@@ -1,4 +1,5 @@
 <?php
+require_once 'JoueurSquadro.php';
 
 class PDOSquadro
 {
@@ -47,7 +48,8 @@ class PDOSquadro
 
         self::$selectPlayerByName->execute(['name' => $name]);
         $row = self::$selectPlayerByName->fetch(PDO::FETCH_ASSOC);
-        return $row ? new JoueurSquadro($row['joueurNom'], $row['id']) : null;
+        echo json_encode($row);
+        return $row ? new JoueurSquadro($row['joueurnom'], $row['id']) : null;
     }
 
     /* Requêtes préparées pour PartieSquadro */

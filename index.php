@@ -8,6 +8,7 @@ session_start();
 
 // Vérifier si l'utilisateur est connecté, sinon rediriger vers login.php
 if (!isset($_SESSION['player'])) {
+
     $_SESSION['etat'] = 'login';
     header("Location: login.php");
     exit();
