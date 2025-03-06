@@ -25,7 +25,7 @@ $html = "";
 switch ($_SESSION['etat']) {
     case 'home':
         // Affichage de la salle de jeux avec options pour créer, rejoindre ou voir une partie
-        $html = SquadroUIGenerator::pageHome();
+        $html = SquadroUIGenerator::pageHome($_SESSION['player']);
         break;
 
     case 'accueil':

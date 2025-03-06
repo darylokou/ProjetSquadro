@@ -3,6 +3,7 @@
 require_once 'PieceSquadro.php';
 require_once 'PieceSquadroUI.php';
 require_once 'PlateauSquadro.php';
+require_once 'PDOSquadro.php';
 
 /**
  * Classe SquadroUIGenerator
@@ -258,7 +259,7 @@ class SquadroUIGenerator
      */
     public static function pageHome(JoueurSquadro $player): string
     {
-        require_once 'db.php';
+        require_once 'env/db.php';
         // En-tête de la page
         $html = self::entete("Salle de Jeux Squadro de ".$player->getNomJoueur());
         PDOSquadro::initPDO($_ENV['sgbd'],  $_ENV['host'], $_ENV['database'], $_ENV['user'], $_ENV['password']);
@@ -266,7 +267,6 @@ class SquadroUIGenerator
         $allPlayerGames = PDOSquadro::getAllPartieSquadroByPlayerName($player->getNomJoueur());
 
         $html .= '<div class="container has-text-centered">
-                        <h2 class="title">Créer une partie>
                         <form action="traiteActionSquadro.php" method="post">
             <button class="button" type="submit" name="action" value="creerPartie">Créer une nouvelle partie</button>
        </form>
