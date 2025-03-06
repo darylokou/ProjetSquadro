@@ -18,7 +18,6 @@ class SquadroUIGenerator
      * @param string $joueur
      * @return string Le code HTML de la page.
      */
-    //public static function pageJouerPiece(array $pieces, int $x, int $y): string
     public static function pageJouerPiece(PlateauSquadro $plateau, string $joueur): string
     {
         // Utilisation de la méthode d'entête de ton ami
@@ -177,6 +176,7 @@ class SquadroUIGenerator
      */
     public static function plateauDeJeu(PlateauSquadro $plateau, string $joueur): string
     {
+        $actionSquadro = new ActionSquadro($plateau);
         $jouableBlanc = $joueur == "Blanc";
         $jouableNoir = !$jouableBlanc;
         $html = '<div class="container is-fullwidth "><br>';
@@ -211,9 +211,9 @@ class SquadroUIGenerator
                     } else if ($piece->getCouleur() == PieceSquadro::NEUTRE) {
                         $html .= PieceSquadroUI::boutonNeutre();
                     } else if ($piece->getCouleur() == PieceSquadro::BLANC) {
-                        $html .= PieceSquadroUI::boutonBlanc($i - 1, $j - 1, $piece, $jouableBlanc);
+                        $html .= PieceSquadroUI::boutonBlanc($i - 1, $j - 1, $piece, $jouableBlanc && $actionSquadro->estJouablePiece($i - 1, $j - 1));
                     } else if ($piece->getCouleur() == PieceSquadro::NOIR) {
-                        $html .= PieceSquadroUI::boutonNoir($i - 1, $j - 1, $piece, $jouableNoir);
+                        $html .= PieceSquadroUI::boutonNoir($i - 1, $j - 1, $piece, $jouableNoir && $actionSquadro->estJouablePiece($i - 1, $j - 1));
                     }
 
                     $html .= '</form>'; // Fermeture du formulaire
