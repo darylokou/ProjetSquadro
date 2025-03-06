@@ -256,31 +256,24 @@ class SquadroUIGenerator
      *
      * @return string Le code HTML de la page Home.
      */
-    public static function pageHome(): string
+    public static function pageHome(JoueurSquadro $player): string
     {
+        require_once 'db.php';
         // En-tête de la page
-        $html = self::entete("Salle de Jeux - Squadro");
+        $html = self::entete("Salle de Jeux Squadro de ".$player->getNomJoueur());
+        PDOSquadro::initPDO($_ENV['sgbd'],  $_ENV['host'], $_ENV['database'], $_ENV['user'], $_ENV['password']);
+        $allGames = PDOSquadro::getAllPartieSquadro();
+        $allPlayerGames = PDOSquadro::getAllPartieSquadroByPlayerName($player->getNomJoueur());
 
-        // Contenu principal avec options de jeu
         $html .= '<div class="container has-text-centered">
-                <h2 class="title">Bienvenue dans la salle de jeux</h2>
-                <p>Choisissez une option :</p>
-                
-                <div class="buttons is-centered">
-                    <form action="traiteActionSquadro.php" method="post">
-                        <button class="button is-primary" name="action" value="creerPartie">Créer une partie</button>
-                    </form>
-                    
-                    <form action="traiteActionSquadro.php" method="post">
-                        <button class="button is-link" name="action" value="rejoindrePartie">Rejoindre une partie</button>
-                    </form>
-                    
-                    <form action="traiteActionSquadro.php" method="post">
-                        <button class="button is-info" name="action" value="voirParties">Voir les parties en cours</button>
-                    </form>
-                </div>
-              </div>';
+                        <h2 class="title">Créer une partie>
+                        <form action="traiteActionSquadro.php" method="post">
+            <button class="button" type="submit" name="action" value="creerPartie">Créer une nouvelle partie</button>
+       </form>
+   </div>
 
+
+';
         // Pied de page
         $html .= self::pied();
 
