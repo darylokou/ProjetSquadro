@@ -2,14 +2,15 @@
 require_once 'ActionSquadro.php';
 require_once 'SquadroUIGenerator.php';
 require_once 'env/db.php';
+require_once 'PDOSquadro.php';
+require_once 'PartieSquadro.php';
+require_once 'JoueurSquadro.php';
 session_start();
 
 if (!isset($_POST['action'])) {
     $_SESSION['etat'] = 'erreur';
 } else {
     $action = $_POST['action'];
-    $plateau = $_SESSION['plateau'];
-    $actionSquadro = $_SESSION['actionSquadro'];
     switch ($action) {
         case "commencerPartie" :
             if ($_SESSION['etat'] != 'accueil') {
@@ -75,7 +76,6 @@ if (!isset($_POST['action'])) {
             PDOSquadro::createPartieSquadro($_SESSION['player']->getNomJoueur(), $json);
             $_SESSION['etat'] = 'home';
             $_SESSION['partieCreer'] = true;
-            header('Location: index.php');
             break;
 
 
