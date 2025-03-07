@@ -17,7 +17,6 @@ class PartieSquadro {
     // Constructeur : Crée une nouvelle partie avec un premier joueur
     public function __construct(JoueurSquadro $playerOne) {
         $this->joueurs[self::PLAYER_ONE] = $playerOne;
-        $this->joueurs[self::PLAYER_TWO] = null;
         $this->joueurActif = self::PLAYER_ONE;
         $this->plateau = new PlateauSquadro();
     }
@@ -59,12 +58,12 @@ class PartieSquadro {
 
     // Convertit l'état de la partie en JSON
     public function toJson(): string {
+        $joueursJson = array_map(function ($joueur) {
+            return $joueur->toJson();
+        }, $this->getJoueurs());
         return json_encode([
             'partieId' => $this->partieId,
-            'joueurs' => [
-                self::PLAYER_ONE => $this->joueurs[self::PLAYER_ONE]->getNomJoueur(),
-                self::PLAYER_TWO => ($this->joueurs[self::PLAYER_TWO] != null)?$this->joueurs[self::PLAYER_TWO]->getNomJoueur() : ""
-            ],
+            'joueurs' => $joueursJson,
             'joueurActif' => $this->joueurActif,
             'gameStatus' => $this->gameStatus,
             'plateau' => $this->plateau->toJson()
@@ -78,11 +77,11 @@ class PartieSquadro {
      */
     public static function fromJson(string $json): PartieSquadro {
         $data = json_decode($json, true);
-        $joueurs = $data['joueurs'];
-        $partie = new PartieSquadro($joueurs[self::PLAYER_ONE]);
+        $joueursJson = $data['joueurs'];
+        $partie = new PartieSquadro(JoueurSquadro::fromJson($joueursJson[self::PLAYER_ONE]));
 
         if (isset($joueurs[self::PLAYER_TWO])) {
-            $partie->addJoueur($joueurs[self::PLAYER_TWO]);
+            $partie->addJoueur(JoueurSquadro::fromJson($joueursJson[self::PLAYER_TWO]));
         }
 
         $partie->setPartieID($data['partieId']);
