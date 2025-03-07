@@ -71,8 +71,13 @@ class PartieSquadro {
     }
 
     // Restaure une partie à partir d'un JSON
-    public static function fromJson(string $json, array $joueurs): PartieSquadro {
+
+    /**
+     * @throws Exception
+     */
+    public static function fromJson(string $json): PartieSquadro {
         $data = json_decode($json, true);
+        $joueurs = $data['joueurs'];
         $partie = new PartieSquadro($joueurs[self::PLAYER_ONE]);
 
         if (isset($joueurs[self::PLAYER_TWO])) {
