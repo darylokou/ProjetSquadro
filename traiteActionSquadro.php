@@ -1,6 +1,7 @@
 <?php
 require_once 'ActionSquadro.php';
 require_once 'SquadroUIGenerator.php';
+require_once 'env/db.php';
 session_start();
 
 if (!isset($_POST['action'])) {
@@ -66,14 +67,17 @@ if (!isset($_POST['action'])) {
                 }
             break;
 
-
         /*** action etape 4  ***/
         case 'creerPartie':
-            // Initialiser une nouvelle partie et rediriger vers le choix de couleur
-            $_SESSION['etat'] = 'accueil';
-            $_SESSION['plateau'] = new PlateauSquadro();
-            $_SESSION['actionSquadro'] = new ActionSquadro($_SESSION['plateau']);
+            PDOSquadro::initPDO($_ENV['sgbd'], $_ENV['host'], $_ENV['database'], $_ENV['user'], $_ENV['password']);
+            $partie = new PartieSquadro($_SESSION['player']);
+            $json = $partie->toJson();
+            PDOSquadro::createPartieSquadro($_SESSION['player']->getNomJoueur(), $json);
+            $_SESSION['etat'] = 'home';
+            $_SESSION['partieCreer'] = true;
+            header('Location: index.php');
             break;
+
 
         case 'rejoindrePartie':
             // Rediriger vers une liste des parties disponibles (à implémenter)
