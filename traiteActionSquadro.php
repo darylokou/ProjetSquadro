@@ -96,7 +96,7 @@ if (!isset($_POST['action'])) {
 
                     // Mettre à jour l'état de la session
                     $_SESSION['gameId'] = $gameId;
-                    $_SESSION['etat'] = 'choixPiece';
+                    $_SESSION['etat'] = 'home';
                 }
             } else {
                 $_SESSION['etat'] = 'erreur';
