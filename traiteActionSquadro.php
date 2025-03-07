@@ -80,14 +80,31 @@ if (!isset($_POST['action'])) {
 
 
         case 'rejoindrePartie':
-            // Rediriger vers une liste des parties disponibles (à implémenter)
-            $_SESSION['etat'] = 'listeParties';
+            PDOSquadro::initPDO($_ENV['sgbd'], $_ENV['host'], $_ENV['database'], $_ENV['user'], $_ENV['password']);
+
+            $gameId = intval($_POST['gameId']);
+            $game = PDOSquadro::getPartieSquadroById($gameId);
+
+            if ($game) {
+                // Vérifier si la partie est déjà pleine
+                if (!empty($game['playertwo'])) {
+                    $_SESSION['etat'] = 'erreur';
+                    $_SESSION['message'] = 'Cette partie est déjà complète.';
+                } else {
+                    // Ajouter le joueur à la partie
+                    PDOSquadro::addPlayerToPartieSquadro($_SESSION['player']->getNomJoueur(), $gameId);
+
+                    // Mettre à jour l'état de la session
+                    $_SESSION['gameId'] = $gameId;
+                    $_SESSION['etat'] = 'choixPiece';
+                }
+            } else {
+                $_SESSION['etat'] = 'erreur';
+                $_SESSION['message'] = 'Partie introuvable.';
+            }
             break;
 
-        case 'voirParties':
-            // Voir toutes les parties en cours (à implémenter)
-            $_SESSION['etat'] = 'listeParties';
-            break;
+
     }
 }
 
