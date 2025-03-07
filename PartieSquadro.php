@@ -17,6 +17,7 @@ class PartieSquadro {
     // Constructeur : Crée une nouvelle partie avec un premier joueur
     public function __construct(JoueurSquadro $playerOne) {
         $this->joueurs[self::PLAYER_ONE] = $playerOne;
+        $this->joueurs[self::PLAYER_TWO] = null;
         $this->joueurActif = self::PLAYER_ONE;
         $this->plateau = new PlateauSquadro();
     }
@@ -62,7 +63,7 @@ class PartieSquadro {
             'partieId' => $this->partieId,
             'joueurs' => [
                 self::PLAYER_ONE => $this->joueurs[self::PLAYER_ONE]->getNomJoueur(),
-                self::PLAYER_TWO => $this->joueurs[self::PLAYER_TWO]->getNomJoueur() ?? null
+                self::PLAYER_TWO => ($this->joueurs[self::PLAYER_TWO] != null)?$this->joueurs[self::PLAYER_TWO]->getNomJoueur() : ""
             ],
             'joueurActif' => $this->joueurActif,
             'gameStatus' => $this->gameStatus,
