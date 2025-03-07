@@ -137,14 +137,14 @@ class SquadroUIGenerator
     public static function entete(string $title): string
     {
         $entete = '<!DOCTYPE html>
-<html lang="fr" class="has-background-grey-light">
+<html lang="fr" class="has-background-grey-lighter">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Squadro</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
   </head>
-  <body >
+  <body>
   <section class="hero is-link">
     <div class="hero-body has-text-centered"> 
         <p class="title is-spaced"> Squadro </p>
@@ -256,6 +256,7 @@ class SquadroUIGenerator
      * Génère la page d'accueil de la salle de jeux (Home).
      *
      * @return string Le code HTML de la page Home.
+     * @throws Exception
      */
     public static function pageHome(JoueurSquadro $player): string
     {
@@ -266,14 +267,61 @@ class SquadroUIGenerator
         $allGames = PDOSquadro::getAllPartieSquadro();
         $allPlayerGames = PDOSquadro::getAllPartieSquadroByPlayerName($player->getNomJoueur());
 
-        $html .= '<div class="container has-text-centered">
-                        <form action="traiteActionSquadro.php" method="post">
-            <button class="button" type="submit" name="action" value="creerPartie">Créer une nouvelle partie</button>
-       </form>
+        $html .= '
+    <div class="panel has-text-centered">
+        <h2 class="panel-heading is-dark">Créer une partie</h2>
+        <form class="panel-block " action="traiteActionSquadro.php" method="post">
+            <button class="button is-large is-centered" type="submit" name="action" value="creerPartie">+</button>
+        </form>
+    </div>
+   <div class="panel has-text-centered"> <h2 class="panel-heading is-dark">Continuer une partie</h2>';
+        foreach ($allPlayerGames as $game) {
+            if ($game['gamestatus'] === 'waitingForPlayer') {
+                $data = PartieSquadro::fromJson($game['json']);
+                $playeroneName = $data->getNomJoueurActif();
+                $html .= '<form class="panel-block" action="traiteActionSquadro.php" method="post"> <span>En attente de: ' . $playeroneName . '</span>';
+                $html .= '<input type="hidden" name="partieid" value="' . $game['partieid'] . '>"</input>';
+                $html .= '<button class="button" type="submit" name="action" value="continuerPartie"> > </button></form>';
+            }
+        }
+        $html .= '
    </div>
+   <div class="panel has-text-centered"> <h2 class="panel-heading is-dark">Rejoindre une partie</h2>';
+        foreach ($allGames as $game) {
+            if ($game['gamestatus'] === 'constructed' && $game['playerone'] !== $_SESSION['player']->id) {
+                $data = PartieSquadro::fromJson($game['json']);
+                $playeroneName = $data->getJoueurs()[PartieSquadro::PLAYER_ONE]->getNomJoueur();
+                $html .= '<form class="panel-block" action="traiteActionSquadro.php" method="post"> <span>Partie créée par: ' . $playeroneName . "</span>";
+                $html .= '<input type="hidden" name="partieid" value="' . $game['partieid'] . '>"</input>';
+                $html .= '<button class="button is-small" type="submit" name="action" value="rejoindrePartie"> > </button></form>';
+            }
+        }
+        $html .= '</div> <div class="panel has-text-centered"> <h2 class="panel-heading">Consulter une partie terminée</h2>';
+        foreach ($allGames as $game) {
+            if ($game['gamestatus'] === 'finished') {
+                $data = PartieSquadro::fromJson($game['json']);
+                $nomGagnant = $data->getNomJoueurActif();
+                $html .= '<form class="panel-block" action="traiteActionSquadro.php" method="post"> <span>Partie gagnée par: ' . $nomGagnant . "</span> ";
+                $html .= '<input type="hidden" name="partieid" value="' . $game['partieid'] . '>"</input>';
+                $html .= '<button class="button is-small" type="submit" name="action" value="continuerPartie"> > </button></form>';
+            }
+        }
+        $html .= '</div >     
+    <div class="container">
+       <form action = "traiteActionSquadro.php" method = "post" >
+            <button class="button is-large is-danger" type = "submit" name = "action" value ="quitter">Quitter</button>
+       </form>
+   </div>  </div>';
+        if (isset($_SESSION['partieCreer']) && $_SESSION['partieCreer']) {
+
+            $html .= '<div class ="is-primary is-success">
+  <button class="delete"></button>
+            <span>Une partie a été créée !</span>
+            </div >';
+            $_SESSION['partieCreer'] = false;
+        };
 
 
-';
         // Pied de page
         $html .= self::pied();
 
