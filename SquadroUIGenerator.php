@@ -288,12 +288,13 @@ class SquadroUIGenerator
    </div>
    <div class="card has-text-centered"> <header class = "card-header"><h2 class="card-header-title has-text-centered">Rejoindre une partie</h2> </header> ';
         foreach ($allGames as $game) {
-            if ($game['gamestatus'] === 'constructed' && $game['playerone'] !== $_SESSION['player']->id) {
+            if ($game['gamestatus'] === 'initialized') {
                 $data = PartieSquadro::fromJson($game['json']);
+                $disabled = $data->getNomJoueurActif()===$player->getNomJoueur();
                 $playeroneName = $data->getJoueurs()[PartieSquadro::PLAYER_ONE]->getNomJoueur();
-                $html .= '<form class="card-content" action="traiteActionSquadro.php" method="post"> <span>Partie créée par: ' . $playeroneName . "</span>";
+                $html .= '<form class="card-content" action="traiteActionSquadro.php" method="post"> <span>Partie créée par: ' . $playeroneName . " </span>";
                 $html .= '<input type="hidden" name="partieid" value="' . $game['partieid'] . '>"</input>';
-                $html .= '<button class="button is-small" type="submit" name="action" value="rejoindrePartie"> > </button></form>';
+                $html .= '<button class="button is-small" type="submit" name="action" value="rejoindrePartie"'.($disabled ? "disabled":"").'> > </button></form>';
             }
         }
         $html .= '</div> <div class="card has-text-centered">  <header class = "card-header"><h2 class="card-header-title"">Consulter une partie terminée</h2> </header> ';
